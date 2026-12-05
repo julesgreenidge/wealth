@@ -157,7 +157,7 @@ def isa_data(df, today, sched=()):
             n += 1; d = (pd.Timestamp(t['next']) + (pd.DateOffset(days=k[1] * n) if k[0] == 'd' else pd.DateOffset(months=k[1] * n)))
     if skipped: print('Scheduled ISA payments with an unusual repeat, left out:', skipped)
     rows.sort()
-    return dict(rows=rows, flex=sorted({r[1] for r in rows if 'Trading212' in r[1]}), first=str(df.date.min().date()))
+    return dict(rows=rows, flex=sorted({r[1] for r in rows if 'Trading212 Cash' in r[1]}), first=str(df.date.min().date()))
 
 def seal(obj, lock_path, out):
     from cryptography.hazmat.primitives.serialization import load_der_public_key
@@ -181,7 +181,7 @@ if __name__ == '__main__':
     df = from_api(token)
     data = build(df, today); data['emergency'] = df.attrs.get('emergency')
     data['isa'] = isa_data(df, today, df.attrs.get('sched', []))
-    # ISA allowance used this tax year: money moved into ISAs from non-ISA accounts minus money taken out (Trading 212 ISAs are flexible,
+    # ISA allowance used this tax year (old summary figure; the page now works it out from data['isa']): money in minus money out (Trading 212 ISAs are flexible,
     # so withdrawals give allowance back; the others have no withdrawals). Moves between ISAs, interest, gains and future scheduled items are ignored.
     ty = pd.Timestamp(today.year if (today.month, today.day) >= (4, 6) else today.year - 1, 4, 6)
     i = df[(df.date >= ty) & (df.date <= today) & df.Account.str.contains('ISA') & ~df.Account.str.contains('JISA')
