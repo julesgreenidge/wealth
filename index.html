@@ -21,7 +21,7 @@ button{font:inherit;color:inherit}
 .lock{background:none;border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer;color:var(--muted);font-size:13px}
 nav{display:flex;gap:4px;margin:20px 0 16px;border-bottom:1px solid var(--line)}
 nav button{background:none;border:0;padding:10px 14px;cursor:pointer;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px;font-weight:500}
-nav button.on{color:var(--fg);border-color:var(--fg)}:root{--g1:#5b7fbf;--g2:#3f9a7a;--g3:#c0892e;--g4:#8a6bbf;--g5:#c4665a}nav button.g1{--g:var(--g1)}nav button.g2{--g:var(--g2)}nav button.g3{--g:var(--g3)}nav button.g4{--g:var(--g4)}nav button.g5{--g:var(--g5)}nav button{border-bottom:3px solid color-mix(in srgb,var(--g,transparent) 70%,transparent)}nav button:hover{border-bottom-color:var(--g)}nav button.on{border-bottom-color:var(--g,var(--fg));background:color-mix(in srgb,var(--g) 12%,transparent);border-radius:6px 6px 0 0}nav button.gs{margin-left:12px}#overview .card{border-top:3px solid color-mix(in srgb,var(--g1) 40%,var(--line))}#fc .card{border-top:3px solid color-mix(in srgb,var(--g5) 40%,var(--line))}#investing .card,#hist .card,#mix .card{border-top:3px solid color-mix(in srgb,var(--g2) 40%,var(--line))}#spending .card,#joint .card{border-top:3px solid color-mix(in srgb,var(--g3) 40%,var(--line))}#tax .card{border-top:3px solid color-mix(in srgb,var(--g4) 40%,var(--line))}
+nav button.on{color:var(--fg);border-color:var(--fg)}:root{--g1:#5b7fbf;--g2:#3f9a7a;--g3:#c0892e;--g4:#8a6bbf;--g5:#c4665a}nav button.g1{--g:var(--g1)}nav button.g2{--g:var(--g2)}nav button.g3{--g:var(--g3)}nav button.g4{--g:var(--g4)}nav button.g5{--g:var(--g5)}nav button{border-bottom:3px solid color-mix(in srgb,var(--g,transparent) 70%,transparent)}nav button:hover{border-bottom-color:var(--g)}nav button.on{border-bottom-color:var(--g,var(--fg));background:color-mix(in srgb,var(--g) 12%,transparent);border-radius:6px 6px 0 0}nav button.gs{margin-left:12px}#overview .card{border-top:3px solid color-mix(in srgb,var(--g1) 40%,var(--line))}#fc .card{border-top:3px solid color-mix(in srgb,var(--g5) 40%,var(--line))}#investing .card,#hist .card,#mix .card,#isa .card{border-top:3px solid color-mix(in srgb,var(--g2) 40%,var(--line))}#spending .card,#joint .card{border-top:3px solid color-mix(in srgb,var(--g3) 40%,var(--line))}#tax .card{border-top:3px solid color-mix(in srgb,var(--g4) 40%,var(--line))}
 .grid{display:grid;gap:12px}
 .kpis{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
 .two{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
@@ -100,7 +100,7 @@ nav{overflow-x:auto;scrollbar-width:none}nav::-webkit-scrollbar{display:none}nav
 #go{width:100%;font-weight:600;padding:10px;border:0;border-radius:8px;background:var(--fg);color:var(--bg);cursor:pointer}
 #go:disabled{opacity:.6;cursor:wait}
 #taxyr{flex-wrap:wrap;flex-shrink:1;max-width:100%}.taxt td:first-child{white-space:normal}.taxt td.s{color:var(--muted);font-size:12.5px;white-space:normal}.taxt tr.t td{font-weight:600;border-top:1px solid var(--line)}.taxt .est{color:var(--muted);font-style:italic}.chk{margin:0;padding-left:18px;font-size:13.5px}.chk li{margin:4px 0}
-#accts td{white-space:nowrap}#accts td.an{max-width:0;width:100%;overflow:hidden;text-overflow:ellipsis}section p.note:not(.keep){display:none}#foot{display:none}.pnotes{margin:18px 2px 6px;padding:10px 0 0;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}.pnotes ol{margin:0;padding-left:18px}.pnotes li{margin:3px 0}#histtab tr.hr{cursor:pointer}#histtab tr.hr:hover td{background:color-mix(in srgb,var(--g2) 8%,transparent)}#histtab tr.hr.open td{background:color-mix(in srgb,var(--g2) 12%,transparent)}#histtab tr.hd>td{padding:10px 8px 14px;white-space:normal}.sc-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}.sc-ch{font-size:14px}.sc{max-width:calc(100vw - 48px)}.sc .seg{display:flex;flex-wrap:wrap;max-width:100%}.sc svg{width:100%;height:auto;display:block}.ytab .sep{border-left:1px solid var(--muted)}#fckpis{grid-template-columns:repeat(4,1fr)}@media (max-width:700px){#fckpis{grid-template-columns:repeat(2,1fr)}}#fckpis .d:empty{display:none}#fckpis .l{min-height:3.1em}#err{color:var(--neg);font-size:13px;min-height:20px;margin-top:10px}
+#accts td{white-space:nowrap}#accts td.an{max-width:0;width:100%;overflow:hidden;text-overflow:ellipsis}section p.note:not(.keep){display:none}#foot{display:none}.pnotes{margin:18px 2px 6px;padding:10px 0 0;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}.pnotes ol{margin:0;padding-left:18px}.pnotes li{margin:3px 0}#histtab tr.hr{cursor:pointer}#histtab tr.hr:hover td{background:color-mix(in srgb,var(--g2) 8%,transparent)}#histtab tr.hr.open td{background:color-mix(in srgb,var(--g2) 12%,transparent)}#histtab tr.hd>td{padding:10px 8px 14px;white-space:normal}.sc-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}.sc-ch{font-size:14px}.sc{max-width:calc(100vw - 48px)}.sc .seg{display:flex;flex-wrap:wrap;max-width:100%}.sc svg{width:100%;height:auto;display:block}.ytab .sep{border-left:1px solid var(--muted)}#fckpis{grid-template-columns:repeat(4,1fr)}@media (max-width:700px){#fckpis{grid-template-columns:repeat(2,1fr)}}#fckpis .d:empty{display:none}#fckpis .l{min-height:3.1em}#isayr{flex-wrap:wrap;flex-shrink:1;max-width:100%}#isakpis{grid-template-columns:repeat(4,1fr)}@media (max-width:700px){#isakpis{grid-template-columns:repeat(2,1fr)}}#isakpis .d:empty{display:none}.isabar{display:flex;height:14px;border-radius:7px;overflow:hidden;background:var(--line);margin:10px 0 14px}.isabar i{display:block;height:100%}.isabar i.pl{opacity:.4}.isaleg{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:6px 18px;font-size:13.5px;align-items:center;font-variant-numeric:tabular-nums}.isaleg .h{color:var(--muted);font-size:12px}.isaleg .k{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}@media (max-width:600px){.isaleg{grid-template-columns:minmax(0,1fr) auto}.isaleg .x{display:none}}.isaleg .k::before{content:"";display:inline-block;width:4px;height:14px;border-radius:2px;background:var(--k);margin-right:8px;vertical-align:-2px}#isaall tr.yr{cursor:pointer}#isaall tr.yr:hover td{background:color-mix(in srgb,var(--g2) 8%,transparent)}#isaall tr.yr.on td{background:color-mix(in srgb,var(--g2) 14%,transparent);font-weight:600}#isatx td.m{color:var(--muted)}#err{color:var(--neg);font-size:13px;min-height:20px;margin-top:10px}
 .vh{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);border:0;opacity:0}
 [hidden]{display:none!important}
 footer{color:var(--muted);font-size:12px;margin-top:24px;line-height:1.6}
@@ -122,7 +122,7 @@ footer{color:var(--muted);font-size:12px;margin-top:24px;line-height:1.6}
 </div>
 <div class="wrap" id="app" hidden>
 <header><div><h1>Wealth</h1><div class="sub" id="asof"></div><div class="stale" id="stale" hidden></div></div><button class="lock" id="lock" type="button">Lock</button></header>
-<nav><button class="on g1" data-t="overview">Net worth</button><button class="g2 gs" data-t="investing">Investments</button><button class="g2" data-t="hist">Performance</button><button class="g2" data-t="mix">Breakdown</button><button class="g5 gs" data-t="fc">Forecast</button><button class="g3 gs" data-t="spending">Spending</button><button class="g3" data-t="joint">Joint Spending</button><button class="g4 gs" data-t="tax">Tax</button></nav>
+<nav><button class="on g1" data-t="overview">Net worth</button><button class="g2 gs" data-t="investing">Investments</button><button class="g2" data-t="hist">Performance</button><button class="g2" data-t="mix">Breakdown</button><button class="g2" data-t="isa">ISAs</button><button class="g5 gs" data-t="fc">Forecast</button><button class="g3 gs" data-t="spending">Spending</button><button class="g3" data-t="joint">Joint Spending</button><button class="g4 gs" data-t="tax">Tax</button></nav>
 
 <section id="overview" class="on">
  <div class="grid kpis" id="kpis"></div>
@@ -153,6 +153,15 @@ footer{color:var(--muted);font-size:12px;margin-top:24px;line-height:1.6}
   <div class="card"><h2>Company size</h2><p class="note">Share of your funds and shares by the size of company (Morningstar). Crypto and cash left out.</p><div id="csize"></div>
    <h2 style="margin-top:18px">What your funds cost</h2><p class="note" id="feenote"></p><div class="tw"><table id="fees"></table></div></div>
  </div>
+</section>
+
+<section id="isa">
+ <div class="card"><div class="head"><div><h2>ISA allowance</h2></div><div class="seg" id="isayr"></div></div></div>
+ <div class="grid kpis" id="isakpis"></div>
+ <div class="card"><h2>By ISA</h2><div class="isabar" id="isabar"></div><div class="isaleg" id="isaleg"></div></div>
+ <div class="card"><h2>Through the year</h2><div id="isachart"></div><div class="legend"><span style="--k:var(--g2)">Allowance used</span><span style="--k:color-mix(in srgb,var(--g2) 45%,transparent)">Planned</span><span style="--k:var(--neg)">£20,000 limit</span></div></div>
+ <div class="card"><h2>Payments in and out</h2><div class="tw"><table id="isatx"></table></div></div>
+ <div class="card"><h2>Every tax year</h2><div class="tw"><table id="isaall"></table></div></div>
 </section>
 
 <section id="hist">
@@ -313,6 +322,20 @@ HT.innerHTML=hh;
 document.getElementById('hnote').textContent=`US shares converted at $${(+D.hold.fx[0]).toFixed(4)} to the pound (${D.hold.fx[2]}, ${fdate(D.hold.fx[1])}). "Paid" is the average cost of the units you hold, from your Vanguard, ii and Trading 212 records and Koinly for crypto (to 14 Nov 2026). For funds you switched into, the cost is what the switch bought them for.`;
 const AL=document.getElementById('allow');
 /* the ISA figure is worked out daily from YNAB when available (payments in minus withdrawals since 6 April) */
+const ISA=(Y.isa&&Y.isa.rows)?Y.isa:null,ISA_LIM=20000;
+const isaTY=d=>{const y=+d.slice(0,4);return d.slice(5)>='04-06'?y:y-1};
+const tyLab=y=>`${y}/${String(y+1).slice(2)}`;
+const isaShort=a=>a.replace('Trading212','T212').replace('Interactive Investor','ii').replace(' Direct','');
+const isaCol=a=>/Trading212 Cash/.test(a)?'--c5':/Trading212 S&S/.test(a)?'--c4':/Interactive/.test(a)?'--c2':/Vanguard/.test(a)?'--c3':/Santander/.test(a)?'--c8':/Charles/.test(a)?'--c7':'--c6';
+const todayS=new Date().toISOString().slice(0,10),isaCurTY=isaTY(todayS);
+/* one tax year: per ISA, money in, money out, allowance used (flexible ISAs net off withdrawals, never below zero) */
+function isaYear(y,withPlanned){
+ const flex=new Set(ISA.flex||[]),acc={};
+ ISA.rows.forEach(([d,a,v,k,o,pl])=>{if(isaTY(d)!==y||k==='move')return;const isPl=pl||d>todayS;if(isPl&&!withPlanned)return;
+  const r=acc[a]||(acc[a]={inn:0,out:0,pin:0,pout:0});if(v>0){isPl?r.pin+=v:r.inn+=v}else{isPl?r.pout-=v:r.out-=v}});
+ let used=0,usedP=0;for(const a in acc){const r=acc[a],f=flex.has(a);r.used=f?Math.max(0,r.inn-r.out):r.inn;r.usedP=f?Math.max(0,r.inn+r.pin-r.out-r.pout):r.inn+r.pin;used+=r.used;usedP+=r.usedP}
+ return {acc,used,usedP,inn:Object.values(acc).reduce((s,r)=>s+r.inn,0),out:Object.values(acc).reduce((s,r)=>s+r.out,0)}}
+if(ISA)Y.isa_used=isaYear(isaCurTY,false).used;
 if(Y.isa_used!=null){const i=D.allow.find(a=>a.name==='ISA');if(i){i.used=Y.isa_used;const left=i.limit-i.used;i.note=`${left>=0?gbp(left)+' left':gbp(-left)+' over the limit'}. Worked out daily from YNAB: money paid into your ISAs since 6 April, minus withdrawals (your Trading 212 ISAs are flexible, so withdrawals give allowance back). Moves between ISAs, interest and growth don't count.`}}
 D.allow.forEach(a=>{AL.appendChild(el('div',{style:'margin-bottom:14px'},`<div class="head" style="font-size:14px"><b style="font-weight:600">${a.name}</b><span>${gbp(a.used)} of ${gbp(a.limit)}</span></div><div class="bar" style="margin:6px 0"><i style="width:${Math.min(100,a.used/a.limit*100)}%;background:var(--c2)"></i></div><p class="note" style="margin:0">${a.note}</p>`))});
 
@@ -770,7 +793,57 @@ function drawTax(){
 ;
  pnotes('tax',['Estimates are in grey italics. A guide, not tax advice.',`On your return, enter ${gbp(gross,2)} for pension payments and ${gbp(ga,2)} for Gift Aid.`,over>0?`To get under ${gbp(R.basic_to)}, pay about ${gbp(over/1.25)} more into your pension before 5 April (${gbp(over)} with relief).`:'',`Capital gains: ${gbp(Math.max(0,aea-gt))} of the ${gbp(aea)} allowance left.`,`Tax code ${c.code} since ${fdate(c.from)} (was ${c.prev}).`,...chk])
 }
-function draw(){drawNW();drawCF();drawSpendYears();drawJoint();drawMix();drawHist();drawFC();drawTax();drawNotes()}
+/* ISAs: payments in and out of your own ISAs from YNAB, and how much of each year's allowance they use */
+let isaSel=isaCurTY;
+function drawISA(){
+ if(!ISA){document.getElementById('isakpis').innerHTML='<div class="card">ISA payments will appear after the next daily YNAB update.</div>';return}
+ const years=[];for(let y=isaTY(ISA.first);y<=isaCurTY;y++)years.push(y);
+ const yb=document.getElementById('isayr');yb.innerHTML=years.slice().reverse().map(y=>`<button type="button" data-y="${y}" aria-pressed="${y===isaSel}">${tyLab(y)}</button>`).join('');
+ yb.querySelectorAll('button').forEach(b=>b.onclick=()=>{isaSel=+b.dataset.y;drawISA()});
+ const Yr=isaYear(isaSel,true),cur=isaSel===isaCurTY,g2=v=>gbp(v,2);
+ const K=document.getElementById('isakpis');K.innerHTML='';
+ const left=ISA_LIM-Yr.used,leftP=ISA_LIM-Yr.usedP;
+ kpi(K,'Allowance used',g2(Yr.used));
+ if(cur){kpi(K,'Left to use',`<span class="${left<0?'neg':''}">${g2(left)}</span>`);kpi(K,'Planned by 5 April',g2(Yr.usedP-Yr.used));kpi(K,'Left after planned',`<span class="${leftP<0?'neg':''}">${g2(leftP)}</span>`)}
+ else{kpi(K,left<0?'Over the limit by':'Unused',`<span class="${left<0?'neg':''}">${g2(Math.abs(left))}</span>`);kpi(K,'Paid in',g2(Yr.inn));kpi(K,'Taken out',g2(Yr.out))}
+ /* bar and legend */
+ const accs=Object.keys(Yr.acc).sort((a,b)=>Yr.acc[b].usedP-Yr.acc[a].usedP),scale=Math.max(ISA_LIM,Yr.usedP);
+ let bar='';accs.forEach(a=>{const r=Yr.acc[a];bar+=`<i style="width:${r.used/scale*100}%;background:var(${isaCol(a)})" title="${isaShort(a)}"></i>`});
+ if(cur)accs.forEach(a=>{const r=Yr.acc[a],p=r.usedP-r.used;if(p>0)bar+=`<i class="pl" style="width:${p/scale*100}%;background:var(${isaCol(a)})" title="${isaShort(a)} planned"></i>`});
+ document.getElementById('isabar').innerHTML=bar;
+ let lg=`<span class="h"></span><span class="h n x" style="text-align:right">Paid in</span><span class="h n x" style="text-align:right">Taken out</span><span class="h n" style="text-align:right">Allowance used</span>`;
+ accs.forEach(a=>{const r=Yr.acc[a];lg+=`<span class="k" style="--k:var(${isaCol(a)})">${isaShort(a)}</span><span class="x" style="text-align:right">${g2(r.inn)}</span><span class="x" style="text-align:right">${r.out?g2(-r.out):'-'}</span><span style="text-align:right;font-weight:600">${g2(r.used)}${cur&&r.usedP!==r.used?`<br><span style="font-weight:400;color:var(--muted);font-size:12px">${g2(r.usedP)} with planned</span>`:''}</span>`});
+ lg+=`<span class="k" style="--k:var(--line)">${cur?'Left':left<0?'Over the limit':'Unused'}</span><span class="x"></span><span class="x"></span><span style="text-align:right;font-weight:600" class="${left<0?'neg':''}">${g2(Math.abs(left))}</span>`;
+ document.getElementById('isaleg').innerHTML=lg;
+ /* payments, newest first, with running allowance used */
+ const flex=new Set(ISA.flex||[]),rows=ISA.rows.filter(r=>isaTY(r[0])===isaSel).map(r=>[...r]);
+ const cnt={};rows.forEach(r=>{if(r[3]==='in'){const k=r[1]+'|'+r[2];cnt[k]=(cnt[k]||0)+1}});
+ const net={};let run=0;const pts=[];
+ rows.forEach(r=>{const[d,a,v,k]=r;if(k!=='move'){const before=net[a]||0;net[a]=flex.has(a)?Math.max(0,before+v):before+Math.max(0,v);run+=net[a]-before}r.run=run;r.pl=r[5]||d>todayS;if(k!=='move')pts.push([d,run,r.pl])});
+ const typ=r=>r[3]==='move'?'ISA transfer':r[3]==='gia'?'From GIA':r[3]==='out'?'Withdrawal':cnt[r[1]+'|'+r[2]]>=3?'Regular':'One-off';
+ document.getElementById('isatx').innerHTML='<tr><th>Date</th><th>ISA</th><th class="hm">Type</th><th class="n">Amount</th><th class="n">Allowance used</th></tr>'+(rows.length?rows.slice().reverse().map(r=>`<tr class="${r.pl?'bf':''}"><td>${fdate(r[0])}${r.pl?' <span class="hm">(planned)</span>':''}</td><td><span class="k" style="display:inline-block;width:4px;height:14px;border-radius:2px;background:var(${isaCol(r[1])});margin-right:8px;vertical-align:-2px"></span>${isaShort(r[1])}</td><td class="hm ${r[3]==='move'?'m':''}">${typ(r)}</td><td class="n ${r[2]<0?'neg':''}">${g2(r[2])}</td><td class="n ${r.run>ISA_LIM?'neg':''}">${r[3]==='move'?'<span class="m" style="color:var(--muted)">Not counted</span>':g2(r.run)}</td></tr>`).join(''):'<tr><td colspan="5" style="color:var(--muted)">No ISA payments this tax year.</td></tr>');
+ /* chart: allowance used through the tax year */
+ const box=document.getElementById('isachart'),W=Math.max(320,box.clientWidth||700),Hh=W<500?190:230,P={l:46,r:8,t:10,b:24};
+ const t0=Date.parse(isaSel+'-04-06T12:00:00Z'),t1=Date.parse((isaSel+1)+'-04-05T12:00:00Z'),x=d=>P.l+(W-P.l-P.r)*(Date.parse(d+'T12:00:00Z')-t0)/(t1-t0);
+ const mx=Math.max(ISA_LIM,...pts.map(p=>p[1]))*1.08,yy=v=>P.t+(Hh-P.t-P.b)*(1-v/mx),st=niceStep(mx);
+ let svg=`<svg viewBox="0 0 ${W} ${Hh}" role="img" aria-label="ISA allowance used through the tax year">`;
+ for(let v=0;v<=mx;v+=st)svg+=`<line x1="${P.l}" x2="${W-P.r}" y1="${yy(v)}" y2="${yy(v)}" stroke="var(--line)"/><text x="${P.l-6}" y="${yy(v)+4}" text-anchor="end">£${Math.round(v/1000)}k</text>`;
+ for(let m=0;m<12;m++){const dt=new Date(Date.UTC(isaSel,3+m,6)),ds=dt.toISOString().slice(0,10);if(m%(W<500?3:2)===0)svg+=`<text x="${x(ds)}" y="${Hh-6}" text-anchor="middle">${dt.toLocaleDateString('en-GB',{month:'short'})}</text>`}
+ svg+=`<line x1="${P.l}" x2="${W-P.r}" y1="${yy(ISA_LIM)}" y2="${yy(ISA_LIM)}" stroke="var(--neg)" stroke-dasharray="5 4"/>`;
+ const step=(arr,start)=>{let p=`M${x(start[0])},${yy(start[1])}`,lv=start[1];arr.forEach(([d,v])=>{p+=`H${x(d)}V${yy(v)}`;lv=v});return p};
+ const act=pts.filter(p=>!p[2]),pl=pts.filter(p=>p[2]),startD=(isaSel)+'-04-06';
+ const endAct=cur?todayS:(isaSel+1)+'-04-05',lastA=act.length?act[act.length-1][1]:0;
+ svg+=`<path d="${step(act,[startD,0])}H${x(endAct)}" fill="none" stroke="var(--g2)" stroke-width="2"/>`;
+ if(cur&&pl.length)svg+=`<path d="${step(pl,[todayS,lastA])}H${x((isaSel+1)+'-04-05')}" fill="none" stroke="var(--g2)" stroke-width="2" stroke-dasharray="4 4" opacity=".6"/>`;
+ if(cur)svg+=`<line x1="${x(todayS)}" x2="${x(todayS)}" y1="${P.t}" y2="${Hh-P.b}" stroke="var(--muted)" stroke-width=".6"/>`;
+ pts.forEach(([d,v,p])=>{svg+=`<circle cx="${x(d)}" cy="${yy(v)}" r="7" fill="transparent" class="hit" data-t="${fdate(d)}${p?' (planned)':''}<br>${g2(v)} used"/>`});
+ box.innerHTML=svg+'</svg>';box.querySelectorAll('.hit').forEach(c=>{c.onmousemove=e=>showTip(e,c.dataset.t);c.onmouseleave=hideTip});
+ /* every year */
+ document.getElementById('isaall').innerHTML='<tr><th>Tax year</th><th class="n">Paid in</th><th class="n">Taken out</th><th class="n">Allowance used</th><th class="n">Unused</th></tr>'+years.slice().reverse().map(y=>{const r=isaYear(y,false),l=ISA_LIM-r.used;return `<tr class="yr${y===isaSel?' on':''}" data-y="${y}"><td>${tyLab(y)}${y===isaCurTY?' (so far)':y===isaTY(ISA.first)?' (from '+fdate(ISA.first)+')':''}</td><td class="n">${gbp(r.inn)}</td><td class="n">${r.out?gbp(-r.out):'-'}</td><td class="n">${gbp(r.used)}</td><td class="n ${l<0?'neg':''}">${l<0?'Over by '+gbp(-l):gbp(l)}</td></tr>`}).join('');
+ document.querySelectorAll('#isaall tr.yr').forEach(t=>t.onclick=()=>{isaSel=+t.dataset.y;drawISA();document.getElementById('isa').scrollIntoView({behavior:'smooth'})});
+ pnotes('isa',['Allowance used: money paid in from your other accounts (including moves from your GIA), less money taken out of your Trading 212 ISAs, which are flexible. Taking money out of your other ISAs doesn’t give allowance back.','Moves between ISAs, interest and growth don’t use allowance.',cur?'Planned payments are your scheduled transactions in YNAB up to 5 April.':'','The Trading 212 app’s allowance figure only counts your Trading 212 ISAs.','Junior ISAs are left out. YNAB starts on '+fdate(ISA.first)+', so earlier payments in that tax year are missing.','From 6 April 2027 the government plans a £12,000 limit on cash ISA payments for under-65s, within the £20,000. This page doesn’t apply it yet.'])}
+
+function draw(){drawISA();drawNW();drawCF();drawSpendYears();drawJoint();drawMix();drawHist();drawFC();drawTax();drawNotes()}
 draw();let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(draw,150)});
 };
 </script>

@@ -1,7 +1,7 @@
 """Daily: read the YNAB budget through the YNAB API (token from the YNAB_TOKEN secret),
 build the net worth / cash flow / spending figures and seal them with the public key in lock.json.
 Only the sealed file (ynab.enc) is written. Nothing financial is ever printed: this repo's logs are public."""
-import os, sys, re, json, base64, datetime as dt, urllib.request
+import os, sys, re, json, html, base64, datetime as dt, urllib.request
 import pandas as pd
 
 def atype(a):
@@ -79,6 +79,15 @@ def from_api(token):
             rows.append(dict(base, **{'Category Group': g, 'Category': n, 'net': s['amount'] / 1000,
                                       'Memo': ' '.join(filter(None, [base['Memo'], s.get('memo') if s is not t else None]))}))
     df = pd.DataFrame(rows); df['date'] = pd.to_datetime(df.date)
+    # Scheduled (future) transactions, used only for planned ISA payments
+    sched = []
+    try:
+        for t in get('/scheduled_transactions')['scheduled_transactions']:
+            if t.get('deleted') or t['account_id'] not in accounts: continue
+            sched.append(dict(Account=accounts[t['account_id']], other=accounts.get(t.get('transfer_account_id') or '', ''),
+                              next=t['date_next'], freq=t.get('frequency') or 'never', net=t['amount'] / 1000))
+    except Exception as e: print('Scheduled transactions not read:', type(e).__name__)
+    df.attrs['sched'] = sched
     print('Transactions from', df.date.min().year, 'to', df.date.max().year)   # years only, no figures
     df.attrs['emergency'] = round(sum(emerg), 2) if emerg else None   # money available in the Emergency Fund category (ring-fenced in the forecast)
     return df
@@ -120,6 +129,36 @@ def from_csv(path):
     r['net'] = m(r.Inflow) - m(r.Outflow); r['date'] = pd.to_datetime(r.Date, format='%d-%m-%Y')
     return r[['Account', 'date', 'Payee', 'Category Group', 'Category', 'net']]
 
+def is_isa(a): return 'ISA' in a and 'JISA' not in a   # your own ISAs; Junior ISAs are the children's allowance
+def isa_data(df, today, sched=()):
+    """Every payment into or out of your ISAs, for the ISAs tab. Only transfers count: money in from (or out to) a non-ISA account.
+    Moves between ISAs are kept but marked 'move' (they don't use allowance). Interest, growth and fees are left out.
+    Scheduled YNAB transactions up to the end of the current tax year are added as planned."""
+    rows = []
+    for r in df[df.Account.map(is_isa) & df.Payee.fillna('').str.startswith('Transfer')].itertuples():
+        other = html.unescape(r.Payee.split(':', 1)[1].strip())
+        kind = 'move' if is_isa(other) else 'gia' if (r.net > 0 and atype(other) == 'Shares (GIA)') else 'in' if r.net > 0 else 'out'
+        rows.append([str(r.date.date()), r.Account, round(float(r.net), 2), kind, other, int(r.date > today)])
+    ty_end = pd.Timestamp(today.year + (1 if (today.month, today.day) >= (4, 6) else 0), 4, 5)
+    step = {'daily': ('d', 1), 'weekly': ('d', 7), 'everyOtherWeek': ('d', 14), 'every4Weeks': ('d', 28), 'monthly': ('m', 1), 'everyOtherMonth': ('m', 2),
+            'every3Months': ('m', 3), 'every4Months': ('m', 4), 'twiceAYear': ('m', 6), 'yearly': ('m', 12), 'everyOtherYear': ('m', 24)}
+    skipped = 0
+    for t in sched:
+        a, o, net = t['Account'], t['other'], t['net']
+        if not o or is_isa(a) == is_isa(o): continue          # only transfers between an ISA and a non-ISA account
+        if not is_isa(a): a, o, net = o, a, -net               # seen from the ISA's side
+        d = pd.Timestamp(t['next']); k = step.get(t['freq']); n = 0
+        if t['freq'] not in step and t['freq'] != 'never': skipped += 1; continue
+        while d <= ty_end and n < 400:
+            if d > today:
+                kind = 'gia' if (net > 0 and atype(o) == 'Shares (GIA)') else 'in' if net > 0 else 'out'
+                rows.append([str(d.date()), a, round(float(net), 2), kind, o, 1])
+            if not k: break
+            n += 1; d = (pd.Timestamp(t['next']) + (pd.DateOffset(days=k[1] * n) if k[0] == 'd' else pd.DateOffset(months=k[1] * n)))
+    if skipped: print('Scheduled ISA payments with an unusual repeat, left out:', skipped)
+    rows.sort()
+    return dict(rows=rows, flex=sorted({r[1] for r in rows if 'Trading212' in r[1]}), first=str(df.date.min().date()))
+
 def seal(obj, lock_path, out):
     from cryptography.hazmat.primitives.serialization import load_der_public_key
     from cryptography.hazmat.primitives.asymmetric import padding
@@ -134,13 +173,14 @@ def seal(obj, lock_path, out):
 
 if __name__ == '__main__':
     if len(sys.argv) > 2 and sys.argv[1] == '--csv':   # local check: python update_ynab.py --csv register.csv 2026-11-08 out.json
-        json.dump(build(from_csv(sys.argv[2]), pd.Timestamp(sys.argv[3])), open(sys.argv[4], 'w')); sys.exit()
+        df = from_csv(sys.argv[2]); c = pd.Timestamp(sys.argv[3]); out = build(df, c); out['isa'] = isa_data(df, c); json.dump(out, open(sys.argv[4], 'w')); sys.exit()
     token = os.environ.get('YNAB_TOKEN', '').strip()
     if not token:
         print('No YNAB_TOKEN secret set yet: nothing to do.'); sys.exit(0)
     today = pd.Timestamp(dt.date.today())
     df = from_api(token)
     data = build(df, today); data['emergency'] = df.attrs.get('emergency')
+    data['isa'] = isa_data(df, today, df.attrs.get('sched', []))
     # ISA allowance used this tax year: money moved into ISAs from non-ISA accounts minus money taken out (Trading 212 ISAs are flexible,
     # so withdrawals give allowance back; the others have no withdrawals). Moves between ISAs, interest, gains and future scheduled items are ignored.
     ty = pd.Timestamp(today.year if (today.month, today.day) >= (4, 6) else today.year - 1, 4, 6)
