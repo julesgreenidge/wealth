@@ -330,13 +330,13 @@ const isaCol=a=>/Trading212 Cash/.test(a)?'--c5':/Trading212 S&S/.test(a)?'--c4'
 const todayS=new Date().toISOString().slice(0,10),isaCurTY=isaTY(todayS);
 /* one tax year: per ISA, money in, money out, allowance used (flexible ISAs net off withdrawals, never below zero) */
 function isaYear(y,withPlanned){
- const flex=new Set(ISA.rows.map(r=>r[1]).filter(a=>/Trading212 Cash ISA/.test(a))),acc={};
+ const flex=new Set(ISA.rows.map(r=>r[1]).filter(a=>/Trading212 (Cash|S&S) ISA/.test(a))),acc={};
  ISA.rows.forEach(([d,a,v,k,o,pl])=>{if(isaTY(d)!==y||k==='move')return;const isPl=pl||d>todayS;if(isPl&&!withPlanned)return;
   const r=acc[a]||(acc[a]={inn:0,out:0,pin:0,pout:0});if(v>0){isPl?r.pin+=v:r.inn+=v}else{isPl?r.pout-=v:r.out-=v}});
  let used=0,usedP=0;for(const a in acc){const r=acc[a],f=flex.has(a);r.used=f?Math.max(0,r.inn-r.out):r.inn;r.usedP=f?Math.max(0,r.inn+r.pin-r.out-r.pout):r.inn+r.pin;used+=r.used;usedP+=r.usedP}
  return {acc,used,usedP,inn:Object.values(acc).reduce((s,r)=>s+r.inn,0),out:Object.values(acc).reduce((s,r)=>s+r.out,0)}}
 if(ISA)Y.isa_used=isaYear(isaCurTY,false).used;
-if(Y.isa_used!=null){const i=D.allow.find(a=>a.name==='ISA');if(i){i.used=Y.isa_used;const left=i.limit-i.used;i.note=`${left>=0?gbp(left)+' left':gbp(-left)+' over the limit'}. Worked out daily from YNAB: money paid into your ISAs since 6 April, minus withdrawals (only your Trading 212 Cash ISA is flexible, so only its withdrawals give allowance back). Moves between ISAs, interest and growth don't count.`}}
+if(Y.isa_used!=null){const i=D.allow.find(a=>a.name==='ISA');if(i){i.used=Y.isa_used;const left=i.limit-i.used;i.note=`${left>=0?gbp(left)+' left':gbp(-left)+' over the limit'}. Worked out daily from YNAB: money paid into your ISAs since 6 April, minus withdrawals (your Trading 212 ISAs are flexible, so withdrawals give allowance back). Moves between ISAs, interest and growth don't count.`}}
 D.allow.forEach(a=>{AL.appendChild(el('div',{style:'margin-bottom:14px'},`<div class="head" style="font-size:14px"><b style="font-weight:600">${a.name}</b><span>${gbp(a.used)} of ${gbp(a.limit)}</span></div><div class="bar" style="margin:6px 0"><i style="width:${Math.min(100,a.used/a.limit*100)}%;background:var(--c2)"></i></div><p class="note" style="margin:0">${a.note}</p>`))});
 
 /* spending */
@@ -818,7 +818,7 @@ function drawISA(){
  lg+=`<span class="k" style="--k:var(--line)">${cur?'Left':left<0?'Over the limit':'Unused'}</span><span class="x"></span><span class="x"></span><span ${R} class="${left<0?'neg':''}">${g2(left)}</span><span></span><span style="text-align:right;font-weight:600" class="${lE<0?'neg':''}">${g2(lE)}</span>`;
  document.getElementById('isaleg').innerHTML=lg;
  /* payments, newest first, with running allowance used */
- const flex=new Set(ISA.rows.map(r=>r[1]).filter(a=>/Trading212 Cash ISA/.test(a))),rows=ISA.rows.filter(r=>isaTY(r[0])===isaSel).map(r=>[...r]);
+ const flex=new Set(ISA.rows.map(r=>r[1]).filter(a=>/Trading212 (Cash|S&S) ISA/.test(a))),rows=ISA.rows.filter(r=>isaTY(r[0])===isaSel).map(r=>[...r]);
  const cnt={};rows.forEach(r=>{if(r[3]==='in'){const k=r[1]+'|'+r[2];cnt[k]=(cnt[k]||0)+1}});
  const net={};let run=0;const pts=[];
  rows.forEach(r=>{const[d,a,v,k]=r;if(k!=='move'){const before=net[a]||0;net[a]=flex.has(a)?Math.max(0,before+v):before+Math.max(0,v);run+=net[a]-before}r.run=run;r.pl=r[5]||d>todayS;if(k!=='move')pts.push([d,run,r.pl])});
@@ -843,7 +843,7 @@ function drawISA(){
  /* every year */
  document.getElementById('isaall').innerHTML='<tr><th>Tax year</th><th class="n">Paid in</th><th class="n">Taken out</th><th class="n">Allowance used</th><th class="n">Unused</th></tr>'+years.slice().reverse().map(y=>{const r=isaYear(y,false),l=ISA_LIM-r.used;return `<tr class="yr${y===isaSel?' on':''}" data-y="${y}"><td>${tyLab(y)}${y===isaCurTY?' (so far)':y===isaTY(ISA.first)?' (from '+fdate(ISA.first)+')':''}</td><td class="n">${gbp(r.inn)}</td><td class="n">${r.out?gbp(-r.out):'-'}</td><td class="n">${gbp(r.used)}</td><td class="n ${l<0?'neg':''}">${l<0?'Over by '+gbp(-l):gbp(l)}</td></tr>`}).join('');
  document.querySelectorAll('#isaall tr.yr').forEach(t=>t.onclick=()=>{isaSel=+t.dataset.y;drawISA();document.getElementById('isa').scrollIntoView({behavior:'smooth'})});
- pnotes('isa',['Allowance used: money paid in from your other accounts (including moves from your GIA), less money taken out of your Trading 212 Cash ISA, which is flexible. Taking money out of your other ISAs doesn’t give allowance back.','Moves between ISAs, interest and growth don’t use allowance.',cur?'Planned payments are your scheduled transactions in YNAB up to 5 April.':'','The Trading 212 app’s allowance figure only counts your Trading 212 ISAs.','Junior ISAs are left out. YNAB starts on '+fdate(ISA.first)+', so earlier payments in that tax year are missing.','From 6 April 2027 the government plans a £12,000 limit on cash ISA payments for under-65s, within the £20,000. This page doesn’t apply it yet.'])}
+ pnotes('isa',['Allowance used: money paid in from your other accounts (including moves from your GIA), less money taken out of your Trading 212 Cash ISA and Stocks ISA, which are flexible. Taking money out of your other ISAs doesn’t give allowance back.','Moves between ISAs, interest and growth don’t use allowance.',cur?'Planned payments are your scheduled transactions in YNAB up to 5 April.':'','The Trading 212 app’s allowance figure only counts your Trading 212 ISAs.','Junior ISAs are left out. YNAB starts on '+fdate(ISA.first)+', so earlier payments in that tax year are missing.','From 6 April 2027 the government plans a £12,000 limit on cash ISA payments for under-65s, within the £20,000. This page doesn’t apply it yet.'])}
 
 function draw(){drawISA();drawNW();drawCF();drawSpendYears();drawJoint();drawMix();drawHist();drawFC();drawTax();drawNotes()}
 draw();let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(draw,150)});

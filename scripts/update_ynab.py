@@ -157,7 +157,7 @@ def isa_data(df, today, sched=()):
             n += 1; d = (pd.Timestamp(t['next']) + (pd.DateOffset(days=k[1] * n) if k[0] == 'd' else pd.DateOffset(months=k[1] * n)))
     if skipped: print('Scheduled ISA payments with an unusual repeat, left out:', skipped)
     rows.sort()
-    return dict(rows=rows, flex=sorted({r[1] for r in rows if 'Trading212 Cash' in r[1]}), first=str(df.date.min().date()))
+    return dict(rows=rows, flex=sorted({r[1] for r in rows if 'Trading212' in r[1]}), first=str(df.date.min().date()))
 
 def seal(obj, lock_path, out):
     from cryptography.hazmat.primitives.serialization import load_der_public_key
