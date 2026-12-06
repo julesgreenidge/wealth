@@ -821,7 +821,7 @@ function drawISA(){
  const flex=new Set(ISA.rows.map(r=>r[1]).filter(a=>/Trading212 (Cash|S&S) ISA/.test(a))),rows=ISA.rows.filter(r=>isaTY(r[0])===isaSel).map(r=>[...r]);
  const cnt={};rows.forEach(r=>{if(r[3]==='in'){const k=r[1]+'|'+r[2];cnt[k]=(cnt[k]||0)+1}});
  const net={};let run=0;const pts=[];
- rows.forEach(r=>{const[d,a,v,k]=r;if(k!=='move'){const before=net[a]||0;net[a]=flex.has(a)?Math.max(0,before+v):before+Math.max(0,v);run+=net[a]-before}r.run=run;r.pl=r[5]||d>todayS;if(k!=='move')pts.push([d,run,r.pl])});
+ rows.forEach(r=>{const[d,a,v,k]=r;if(k!=='move'){const before=net[a]||0;net[a]=flex.has(a)?before+v:before+Math.max(0,v);run+=net[a]-before}r.run=run;r.pl=r[5]||d>todayS;if(k!=='move')pts.push([d,run,r.pl])});
  const typ=r=>r[3]==='move'?'ISA transfer':r[3]==='gia'?'From GIA':r[3]==='out'?'Withdrawal':cnt[r[1]+'|'+r[2]]>=3?'Regular':'One-off';
  document.getElementById('isatx').innerHTML='<tr><th>Date</th><th>ISA</th><th class="hm">Type</th><th class="n">Amount</th><th class="n">Allowance used</th></tr>'+(rows.length?rows.slice().reverse().map(r=>`<tr class="${r.pl?'ipl':''}"><td>${fdate(r[0])}${r.pl?' <span class="hm">(planned)</span>':''}</td><td><span class="k" style="display:inline-block;width:4px;height:14px;border-radius:2px;background:var(${isaCol(r[1])});margin-right:8px;vertical-align:-2px"></span>${isaShort(r[1])}</td><td class="hm ${r[3]==='move'?'m':''}">${typ(r)}</td><td class="n ${r[2]<0?'neg':''}">${g2(r[2])}</td><td class="n ${r.run>ISA_LIM?'neg':''}">${r[3]==='move'?'<span class="m" style="color:var(--muted)">Not counted</span>':g2(r.run)}</td></tr>`).join(''):'<tr><td colspan="5" style="color:var(--muted)">No ISA payments this tax year.</td></tr>');
  /* chart: allowance used through the tax year */
