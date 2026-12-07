@@ -138,7 +138,7 @@ footer{color:var(--muted);font-size:12px;margin-top:24px;line-height:1.6}
 <section id="investing">
  <div class="grid kpis" id="pots"></div>
  <div class="card"><h2>Holdings</h2><p class="note" id="hnote"></p><div class="tw"><table id="hold"></table></div></div>
- <div class="card"><h2>Tax-year allowances 2026/27</h2><p class="note">6 April 2026 to 5 April 2027.</p><div id="allow"></div></div>
+ <div class="card"><h2 id="allowh">Tax-year allowances</h2><div id="allow"></div></div>
 </section>
 
 <section id="mix">
@@ -337,6 +337,8 @@ function isaYear(y,withPlanned){
  return {acc,used,usedP,inn:Object.values(acc).reduce((s,r)=>s+r.inn,0),out:Object.values(acc).reduce((s,r)=>s+r.out,0)}}
 if(ISA)Y.isa_used=isaYear(isaCurTY,false).used;
 if(Y.isa_used!=null){const i=D.allow.find(a=>a.name==='ISA');if(i){i.used=Y.isa_used;const left=i.limit-i.used;i.note=`${left>=0?gbp(left)+' left':gbp(-left)+' over the limit'}. Worked out daily from YNAB: money paid into your ISAs since 6 April, minus withdrawals (your Trading 212 ISAs are flexible, so withdrawals give allowance back). Moves between ISAs, interest and growth don't count.`}}
+document.getElementById('allowh').textContent='Tax-year allowances '+tyLab(isaCurTY);
+D.allow.forEach(a=>{if(a.ty&&a.ty!==tyLab(isaCurTY)&&!(a.name==='ISA'&&ISA)){a.used=0;a.note=''}});
 D.allow.forEach(a=>{AL.appendChild(el('div',{style:'margin-bottom:14px'},`<div class="head" style="font-size:14px"><b style="font-weight:600">${a.name}</b><span>${gbp(a.used)} of ${gbp(a.limit)}</span></div><div class="bar" style="margin:6px 0"><i style="width:${Math.min(100,a.used/a.limit*100)}%;background:var(--c2)"></i></div><p class="note" style="margin:0">${a.note}</p>`))});
 
 /* spending */
@@ -732,12 +734,18 @@ let taxSel=null;
 function drawTax(){
  const T=D.tax,S=document.getElementById('taxyr'),K=document.getElementById('taxkpis'),B=document.getElementById('taxbody'),N=document.getElementById('taxnote');
  if(!T){N.textContent='No tax figures yet.';return}
- const yrs=[T.now.y,...T.past.map(p=>p.y)];if(!taxSel)taxSel=yrs[0];
+ const yrs=[...(curTY!==T.now.y?[curTY]:[]),T.now.y,...T.past.map(p=>p.y)];if(!taxSel)taxSel=yrs[0];
  S.innerHTML='';yrs.forEach(y=>{const b=el('button',{},y);if(y===taxSel)b.classList.add('on');b.onclick=()=>{taxSel=y;drawTax()};S.appendChild(b)});
  const g2=v=>v==null?'':gbp(v,2),g0=v=>v==null?'':gbp(v);
  const card=(h,note,inner)=>`<div class="card"><h2>${h}</h2>${note?`<p class="note">${note}</p>`:''}${inner}</div>`;
  const tab=rows=>`<div class="tw"><table class="taxt">${rows}</table></div>`;
  K.innerHTML='';
+ if(taxSel===curTY&&curTY!==T.now.y){
+  const yi=((D.ynab||{}).interest||{})[curTY],yc=((D.ynab||{}).charity||{})[curTY];
+  N.textContent=`Tax year ${curTY} (6 April ${curTY.slice(0,4)} to 5 April ${+curTY.slice(0,4)+1}), so far.`;
+  kpi(K,'Taxed interest so far',gbp(yi?yi.total:0,2),'');kpi(K,'Gift Aid donations so far',gbp(yc?yc.total:0,2),'');
+  B.innerHTML='<div class="card" style="margin-top:12px">No payslip figures for this tax year yet. Send me your first payslip of the year to fill it in.</div>';
+  pnotes('tax',[]);return}
  if(taxSel!==T.now.y){
   const p=T.past.find(x=>x.y===taxSel);N.textContent=`Tax year ${p.y}, from ${p.src}. Figures as filed; check against your own copy before relying on them.`;
   if(p.total!=null)kpi(K,'Total income',gbp(p.total),p.pa!=null?`Personal allowance ${gbp(p.pa)}${p.pa<12500?' (reduced, as income was over £100,000)':''}`:'');
@@ -764,7 +772,7 @@ function drawTax(){
  const savTax=Math.max(0,INT.a-(higher>0?500:1000))*(higher>0?.4:.2);
  const it=basic*R.rates[0]/100+higher*R.rates[1]/100+savTax;
  const over=nonSav-R.basic_to-gross-gaG;
- N.textContent=`Tax year ${n.y} (6 April 2026 to 5 April 2027), so far. Actual figures come from your payslips, P45s and exports; anything marked "estimate" is my projection to April. Updated ${fdate(n.updated)}. This is a guide, not tax advice.`;
+ N.textContent=`Tax year ${n.y} (6 April ${n.y.slice(0,4)} to 5 April ${+n.y.slice(0,4)+1})${n.y===curTY?', so far':''}. Actual figures come from your payslips, P45s and exports; anything marked "estimate" is my projection to April. Updated ${fdate(n.updated)}. This is a guide, not tax advice.`;
  kpi(K,'Taxable income (estimate)',gbp(nonSav+INT.a+n.dividends.a),`${gbp(actual)} actual so far, the rest estimated`);
  kpi(K,'Over the higher-rate line',over>0?gbp(over):'No',over>0?`Income above ${gbp(R.basic_to)} after your pension payments and Gift Aid`:'You are under it');
  kpi(K,'Income tax for the year (estimate)',gbp(it),`PAYE so far ${gbp(n.paye.so_far,2)} (to ${n.paye.to})`);
