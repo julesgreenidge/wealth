@@ -15,32 +15,32 @@
    },
    "countries_src": "Vanguard factsheet, 31 October 2026 (top 10 countries)",
    "sectors": {
-    "Technology": 32.03,
-    "Financial services": 15.78,
-    "Industrials": 10.91,
-    "Healthcare": 8.61,
-    "Consumer cyclical": 8.48,
-    "Communication services": 7.53,
-    "Consumer defensive": 4.38,
-    "Energy": 4,
-    "Basic materials": 3.86,
-    "Utilities": 2.26,
-    "Real estate": 2.16
+    "Technology": 30.15,
+    "Financial services": 16.31,
+    "Industrials": 10.82,
+    "Healthcare": 9.47,
+    "Consumer cyclical": 8.83,
+    "Communication services": 6.69,
+    "Consumer defensive": 4.84,
+    "Energy": 4.51,
+    "Basic materials": 3.7,
+    "Utilities": 2.43,
+    "Real estate": 2.26
    },
    "top": {
-    "Nvidia": 4.55,
-    "Apple": 4.11,
-    "Microsoft": 3.25,
-    "Alphabet": 3.1,
-    "Amazon": 2.06,
-    "TSMC": 1.62,
-    "Broadcom": 1.39,
-    "Meta Platforms": 1.36,
-    "Micron Technology": 1.02
+    "Apple": 4.35,
+    "Nvidia": 4.17,
+    "Microsoft": 3.39,
+    "Alphabet": 2.58,
+    "Amazon": 2.04,
+    "TSMC": 1.55,
+    "Broadcom": 1.33,
+    "Meta Platforms": 1.18,
+    "Tesla": 1.02
    },
    "size": {
     "Large": 75,
-    "Medium": 18,
+    "Medium": 19,
     "Small": 6
    },
    "ocf": 0.23,
@@ -117,16 +117,16 @@
    "holdings": 7,
    "yield": 0.02,
    "top": {
-    "Nvidia": 4.138,
-    "Apple": 3.684,
-    "Microsoft": 2.9,
-    "Alphabet": 2.746,
-    "Amazon": 1.848,
-    "HSBC": 1.778,
-    "Shell": 1.443,
-    "TSMC": 1.321,
-    "AstraZeneca": 1.275,
-    "Broadcom": 1.257
+    "Apple": 3.853,
+    "Nvidia": 3.747,
+    "Microsoft": 2.983,
+    "Alphabet": 2.145,
+    "Amazon": 1.806,
+    "Shell": 1.679,
+    "HSBC": 1.56,
+    "AstraZeneca": 1.492,
+    "TSMC": 1.26,
+    "Broadcom": 1.183
    },
    "top_note": "Worked out from the top 10 companies of each fund LifeStrategy holds (FT data)"
   },
@@ -233,6 +233,6 @@
    "Technology"
   ]
  },
- "sources": "Industries, company size and biggest holdings: Fidelity (Morningstar data), 30/09/2026. Countries, regions and charges: Vanguard factsheets, 30 September 2026. LifeStrategy's biggest companies: FT. Aviva charge: your plan's charge from your Aviva account (fixed figure). Updated automatically each month.",
- "updated": "2026-11-17"
+ "sources": "Industries, company size and biggest holdings: Fidelity (Morningstar data), 30/09/2026. Countries, regions and charges: Vanguard factsheets, 31 October 2026. LifeStrategy's biggest companies: FT. Aviva charge: your plan's charge from your Aviva account (fixed figure). Updated automatically each month.",
+ "updated": "2026-12-08"
 }
