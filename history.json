@@ -1,548 +1,548 @@
 {
- "updated": "2026-12-08",
+ "updated": "2026-12-09",
  "assets": {
   "GAC": {
-   "now": 284.87,
-   "now_date": "2026-12-07",
+   "now": 285.42,
+   "now_date": "2026-12-08",
    "src": "FT",
    "periods": {
     "1": {
-     "start": 258.83,
-     "start_date": "2025-12-08",
-     "change": 0.100607,
+     "start": 258.74,
+     "start_date": "2025-12-09",
+     "change": 0.103115,
      "gbp": false
     },
     "3": {
      "start": 187.03,
      "start_date": "2023-12-08",
-     "change": 0.523125,
+     "change": 0.526065,
      "gbp": false
     },
     "5": {
-     "start": 184.75,
-     "start_date": "2021-12-08",
-     "change": 0.541922,
+     "start": 183.69,
+     "start_date": "2021-12-09",
+     "change": 0.553813,
      "gbp": false
     },
     "10": {
-     "start": 102.42,
-     "start_date": "2016-12-08",
-     "change": 1.78139,
+     "start": 102.6,
+     "start_date": "2016-12-09",
+     "change": 1.781871,
      "gbp": false
     }
    }
   },
   "AVUSEQ": {
-   "now": 10.92,
-   "now_date": "2026-12-07",
+   "now": 10.82,
+   "now_date": "2026-12-08",
    "src": "FT",
    "periods": {
     "1": {
-     "start": 9.91,
-     "start_date": "2025-12-08",
-     "change": 0.101917,
+     "start": 9.9,
+     "start_date": "2025-12-09",
+     "change": 0.092929,
      "gbp": false
     },
     "3": {
      "start": 6.79,
      "start_date": "2023-12-08",
-     "change": 0.608247,
+     "change": 0.59352,
      "gbp": false
     },
     "5": {
-     "start": 6.42,
-     "start_date": "2021-12-08",
-     "change": 0.700935,
+     "start": 6.45,
+     "start_date": "2021-12-09",
+     "change": 0.677519,
      "gbp": false
     },
     "10": {
-     "start": 2.97,
-     "start_date": "2016-12-08",
-     "change": 2.676768,
+     "start": 2.99,
+     "start_date": "2016-12-09",
+     "change": 2.618729,
      "gbp": false
     }
    }
   },
   "USEQ": {
-   "now": 1255.13,
-   "now_date": "2026-12-07",
+   "now": 1259.32,
+   "now_date": "2026-12-08",
    "src": "FT",
    "periods": {
     "1": {
-     "start": 1149.89,
-     "start_date": "2025-12-08",
-     "change": 0.091522,
+     "start": 1150.2,
+     "start_date": "2025-12-09",
+     "change": 0.09487,
      "gbp": false
     },
     "3": {
      "start": 811.63,
      "start_date": "2023-12-08",
-     "change": 0.546431,
+     "change": 0.551594,
      "gbp": false
     },
     "5": {
-     "start": 788.33,
-     "start_date": "2021-12-08",
-     "change": 0.592138,
+     "start": 781.15,
+     "start_date": "2021-12-09",
+     "change": 0.612136,
      "gbp": false
     },
     "10": {
-     "start": 375.81,
-     "start_date": "2016-12-08",
-     "change": 2.339799,
+     "start": 377.16,
+     "start_date": "2016-12-09",
+     "change": 2.338954,
      "gbp": false
     }
    }
   },
   "LS100": {
-   "now": 485.89,
-   "now_date": "2026-12-07",
+   "now": 486.5,
+   "now_date": "2026-12-08",
    "src": "FT",
    "periods": {
     "1": {
-     "start": 435.55,
-     "start_date": "2025-12-08",
-     "change": 0.115578,
+     "start": 435.37,
+     "start_date": "2025-12-09",
+     "change": 0.11744,
      "gbp": false
     },
     "3": {
      "start": 314.46,
      "start_date": "2023-12-08",
-     "change": 0.545157,
+     "change": 0.547097,
      "gbp": false
     },
     "5": {
-     "start": 306.01,
-     "start_date": "2021-12-08",
-     "change": 0.587824,
+     "start": 304.89,
+     "start_date": "2021-12-09",
+     "change": 0.595657,
      "gbp": false
     },
     "10": {
-     "start": 179.19,
-     "start_date": "2016-12-08",
-     "change": 1.711591,
+     "start": 179.63,
+     "start_date": "2016-12-09",
+     "change": 1.708345,
      "gbp": false
     }
    }
   },
   "MSFT": {
-   "now": 458.57,
-   "now_date": "2026-12-07",
+   "now": 476.88,
+   "now_date": "2026-12-08",
    "src": "FT",
    "periods": {
     "1": {
-     "start": 491.02,
-     "start_date": "2025-12-08",
-     "change": -0.041635,
+     "start": 492.02,
+     "start_date": "2025-12-09",
+     "change": -0.006076,
      "gbp": true
     },
     "3": {
      "start": 374.23,
      "start_date": "2023-12-08",
-     "change": 0.186776,
+     "change": 0.233687,
      "gbp": true
     },
     "5": {
-     "start": 334.97,
-     "start_date": "2021-12-08",
-     "change": 0.391443,
+     "start": 333.1,
+     "start_date": "2021-12-09",
+     "change": 0.453793,
      "gbp": true
     },
     "10": {
-     "start": 61.01,
-     "start_date": "2016-12-08",
-     "change": 6.328777,
+     "start": 61.97,
+     "start_date": "2016-12-09",
+     "change": 6.451877,
      "gbp": true
     }
    }
   },
   "AAPL": {
-   "now": 349.46,
-   "now_date": "2026-12-07",
+   "now": 354.05,
+   "now_date": "2026-12-08",
    "src": "FT",
    "periods": {
     "1": {
-     "start": 277.89,
-     "start_date": "2025-12-08",
-     "change": 0.290473,
+     "start": 277.18,
+     "start_date": "2025-12-09",
+     "change": 0.309874,
      "gbp": true
     },
     "3": {
      "start": 195.71,
      "start_date": "2023-12-08",
-     "change": 0.729363,
+     "change": 0.751403,
      "gbp": true
     },
     "5": {
-     "start": 175.08,
-     "start_date": "2021-12-08",
-     "change": 1.028741,
+     "start": 174.56,
+     "start_date": "2021-12-09",
+     "change": 1.059624,
      "gbp": true
     },
     "10": {
-     "start": 28.03,
-     "start_date": "2016-12-08",
-     "change": 11.156297,
+     "start": 28.49,
+     "start_date": "2016-12-09",
+     "change": 11.034006,
      "gbp": true
     }
    }
   },
   "AMD": {
-   "now": 428.69,
-   "now_date": "2026-12-07",
+   "now": 418.96,
+   "now_date": "2026-12-08",
    "src": "FT",
    "periods": {
     "1": {
-     "start": 221.11,
-     "start_date": "2025-12-08",
-     "change": 0.989571,
+     "start": 221.62,
+     "start_date": "2025-12-09",
+     "change": 0.93861,
      "gbp": true
     },
     "3": {
      "start": 128.92,
      "start_date": "2023-12-08",
-     "change": 2.22051,
+     "change": 2.146203,
      "gbp": true
     },
     "5": {
-     "start": 145.24,
-     "start_date": "2021-12-08",
-     "change": 2.00001,
+     "start": 138.1,
+     "start_date": "2021-12-09",
+     "change": 2.080683,
      "gbp": true
     },
     "10": {
      "start": 10.34,
-     "start_date": "2016-12-08",
-     "change": 39.424972,
+     "start_date": "2016-12-09",
+     "change": 38.236484,
      "gbp": true
     }
    }
   },
   "META": {
-   "now": 650.6,
-   "now_date": "2026-12-07",
+   "now": 660.62,
+   "now_date": "2026-12-08",
    "src": "FT",
    "periods": {
     "1": {
-     "start": 666.8,
-     "start_date": "2025-12-08",
-     "change": 0.001251,
+     "start": 656.96,
+     "start_date": "2025-12-09",
+     "change": 0.031192,
      "gbp": true
     },
     "3": {
      "start": 332.75,
      "start_date": "2023-12-08",
-     "change": 0.893641,
+     "change": 0.922065,
      "gbp": true
     },
     "5": {
-     "start": 330.56,
-     "start_date": "2021-12-08",
-     "change": 1.000458,
+     "start": 329.82,
+     "start_date": "2021-12-09",
+     "change": 1.033962,
      "gbp": true
     },
     "10": {
-     "start": 118.91,
-     "start_date": "2016-12-08",
-     "change": 4.334855,
+     "start": 119.68,
+     "start_date": "2016-12-09",
+     "change": 4.345252,
      "gbp": true
     }
    }
   },
   "NVDA": {
-   "now": 130.87,
-   "now_date": "2026-12-07",
+   "now": 129.86,
+   "now_date": "2026-12-08",
    "src": "FT",
    "periods": {
     "1": {
-     "start": 185.55,
-     "start_date": "2025-12-08",
-     "change": -0.276225,
+     "start": 184.97,
+     "start_date": "2025-12-09",
+     "change": -0.280052,
      "gbp": true
     },
     "3": {
      "start": 47.51,
      "start_date": "2023-12-08",
-     "change": 1.667821,
+     "change": 1.646213,
      "gbp": true
     },
     "5": {
-     "start": 31.83,
-     "start_date": "2021-12-08",
-     "change": 3.178968,
+     "start": 30.49,
+     "start_date": "2021-12-09",
+     "change": 3.324999,
      "gbp": true
     },
     "10": {
-     "start": 2.34,
-     "start_date": "2016-12-08",
-     "change": 53.531966,
+     "start": 2.3,
+     "start_date": "2016-12-09",
+     "change": 53.674601,
      "gbp": true
     }
    }
   },
   "AMZN": {
-   "now": 255.26,
-   "now_date": "2026-12-07",
+   "now": 259.43,
+   "now_date": "2026-12-08",
    "src": "FT",
    "periods": {
     "1": {
-     "start": 226.89,
-     "start_date": "2025-12-08",
-     "change": 0.154494,
+     "start": 227.92,
+     "start_date": "2025-12-09",
+     "change": 0.167252,
      "gbp": true
     },
     "3": {
      "start": 147.42,
      "start_date": "2023-12-08",
-     "change": 0.676981,
+     "change": 0.70372,
      "gbp": true
     },
     "5": {
-     "start": 176.16,
-     "start_date": "2021-12-08",
-     "change": 0.472791,
+     "start": 174.17,
+     "start_date": "2021-12-09",
+     "change": 0.512568,
      "gbp": true
     },
     "10": {
-     "start": 38.37,
-     "start_date": "2016-12-08",
-     "change": 5.486611,
+     "start": 38.43,
+     "start_date": "2016-12-09",
+     "change": 5.537141,
      "gbp": true
     }
    }
   },
   "GOOGL": {
-   "now": 287.75,
-   "now_date": "2026-12-07",
+   "now": 284.55,
+   "now_date": "2026-12-08",
    "src": "FT",
    "periods": {
     "1": {
-     "start": 313.72,
-     "start_date": "2025-12-08",
-     "change": -0.058766,
+     "start": 317.08,
+     "start_date": "2025-12-09",
+     "change": -0.079727,
      "gbp": true
     },
     "3": {
      "start": 134.99,
      "start_date": "2023-12-08",
-     "change": 1.064502,
+     "change": 1.040758,
      "gbp": true
     },
     "5": {
-     "start": 148.19,
-     "start_date": "2021-12-08",
-     "change": 0.973613,
+     "start": 147.64,
+     "start_date": "2021-12-09",
+     "change": 0.957143,
      "gbp": true
     },
     "10": {
-     "start": 39.76,
-     "start_date": "2016-12-08",
-     "change": 6.056606,
+     "start": 40.47,
+     "start_date": "2016-12-09",
+     "change": 5.808688,
      "gbp": true
     }
    }
   },
   "DIS": {
-   "now": 132.94,
-   "now_date": "2026-12-07",
+   "now": 133.07,
+   "now_date": "2026-12-08",
    "src": "FT",
    "periods": {
     "1": {
-     "start": 107.63,
-     "start_date": "2025-12-08",
-     "change": 0.267496,
+     "start": 107.02,
+     "start_date": "2025-12-09",
+     "change": 0.275094,
      "gbp": true
     },
     "3": {
      "start": 92.82,
      "start_date": "2023-12-08",
-     "change": 0.387126,
+     "change": 0.387948,
      "gbp": true
     },
     "5": {
-     "start": 153.34,
-     "start_date": "2021-12-08",
-     "change": -0.118818,
+     "start": 152.94,
+     "start_date": "2021-12-09",
+     "change": -0.116458,
      "gbp": true
     },
     "10": {
-     "start": 103.38,
-     "start_date": "2016-12-08",
-     "change": 0.253851,
+     "start": 104.86,
+     "start_date": "2016-12-09",
+     "change": 0.228877,
      "gbp": true
     }
    }
   },
   "PEP": {
-   "now": 137.65,
-   "now_date": "2026-12-07",
+   "now": 137.1,
+   "now_date": "2026-12-08",
    "src": "FT",
    "periods": {
     "1": {
-     "start": 145.63,
-     "start_date": "2025-12-08",
-     "change": -0.030049,
+     "start": 144.64,
+     "start_date": "2025-12-09",
+     "change": -0.027978,
      "gbp": true
     },
     "3": {
      "start": 165.68,
      "start_date": "2023-12-08",
-     "change": -0.195349,
+     "change": -0.198872,
      "gbp": true
     },
     "5": {
-     "start": 166.52,
-     "start_date": "2021-12-08",
-     "change": -0.159814,
+     "start": 166.31,
+     "start_date": "2021-12-09",
+     "change": -0.162881,
      "gbp": true
     },
     "10": {
-     "start": 102.15,
-     "start_date": "2016-12-08",
-     "change": 0.313907,
+     "start": 103.57,
+     "start_date": "2016-12-09",
+     "change": 0.281863,
      "gbp": true
     }
    }
   },
   "MU": {
-   "now": 678.12,
-   "now_date": "2026-12-07",
+   "now": 665.15,
+   "now_date": "2026-12-08",
    "src": "FT",
    "periods": {
     "1": {
-     "start": 246.92,
-     "start_date": "2025-12-08",
-     "change": 1.818219,
+     "start": 252.42,
+     "start_date": "2025-12-09",
+     "change": 1.702232,
      "gbp": true
     },
     "3": {
      "start": 74.96,
      "start_date": "2023-12-08",
-     "change": 7.761503,
+     "change": 7.59062,
      "gbp": true
     },
     "5": {
-     "start": 86.02,
-     "start_date": "2021-12-08",
-     "change": 7.012587,
+     "start": 84.93,
+     "start_date": "2021-12-09",
+     "change": 6.952918,
      "gbp": true
     },
     "10": {
-     "start": 20.66,
-     "start_date": "2016-12-08",
-     "change": 31.003918,
+     "start": 20.5,
+     "start_date": "2016-12-09",
+     "change": 30.419827,
      "gbp": true
     }
    }
   },
   "AVGO": {
-   "now": 310.22,
-   "now_date": "2026-12-07",
+   "now": 312.04,
+   "now_date": "2026-12-08",
    "src": "FT",
    "periods": {
     "1": {
-     "start": 401.1,
-     "start_date": "2025-12-08",
-     "change": -0.206327,
+     "start": 406.29,
+     "start_date": "2025-12-09",
+     "change": -0.212409,
      "gbp": true
     },
     "3": {
      "start": 94.43,
      "start_date": "2023-12-08",
-     "change": 2.181716,
+     "change": 2.199151,
      "gbp": true
     },
     "5": {
-     "start": 58.86,
-     "start_date": "2021-12-08",
-     "change": 4.35692,
+     "start": 58.34,
+     "start_date": "2021-12-09",
+     "change": 4.431401,
      "gbp": true
     },
     "10": {
-     "start": 17.07,
-     "start_date": "2016-12-08",
-     "change": 16.719978,
+     "start": 17.91,
+     "start_date": "2016-12-09",
+     "change": 15.871463,
      "gbp": true
     }
    }
   },
   "AAF": {
-   "now": 281.2,
-   "now_date": "2026-12-07",
+   "now": 283.0,
+   "now_date": "2026-12-08",
    "src": "FT",
    "periods": {
     "1": {
-     "start": 310.4,
-     "start_date": "2025-12-08",
-     "change": -0.094072,
+     "start": 313.8,
+     "start_date": "2025-12-09",
+     "change": -0.098152,
      "gbp": false
     },
     "3": {
      "start": 116.0,
      "start_date": "2023-12-08",
-     "change": 1.424138,
+     "change": 1.439655,
      "gbp": false
     },
     "5": {
-     "start": 126.5,
-     "start_date": "2021-12-08",
-     "change": 1.222925,
+     "start": 125.6,
+     "start_date": "2021-12-09",
+     "change": 1.253185,
      "gbp": false
     },
     "10": null
    }
   },
   "BTC": {
-   "now": 36560.0,
-   "now_date": "2026-12-08",
+   "now": 36524.0,
+   "now_date": "2026-12-09",
    "src": "Kraken (weekly closes)",
    "periods": {
     "1": {
      "start": 70027.0,
      "start_date": "2025-12-03",
-     "change": -0.477916
+     "change": -0.47843
     },
     "3": {
      "start": 34849.9,
      "start_date": "2023-12-06",
-     "change": 0.04907
+     "change": 0.048037
     },
     "5": {
      "start": 38231.0,
      "start_date": "2021-12-08",
-     "change": -0.043708
+     "change": -0.04465
     },
     "10": {
      "start": 624.0,
      "start_date": "2016-12-07",
-     "change": 57.589744
+     "change": 57.532051
     }
    }
   },
   "ETH": {
-   "now": 1112.59,
-   "now_date": "2026-12-08",
+   "now": 1090.3,
+   "now_date": "2026-12-09",
    "src": "Kraken (weekly closes)",
    "periods": {
     "1": {
      "start": 2388.37,
      "start_date": "2025-12-03",
-     "change": -0.534163
+     "change": -0.543496
     },
     "3": {
      "start": 1775.51,
      "start_date": "2023-12-06",
-     "change": -0.373369
+     "change": -0.385923
     },
     "5": {
      "start": 3361.74,
      "start_date": "2021-12-08",
-     "change": -0.669043
+     "change": -0.675674
     },
     "10": {
      "start": 6.99,
      "start_date": "2016-12-07",
-     "change": 158.168813
+     "change": 154.979971
     }
    }
   }
