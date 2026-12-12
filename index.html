@@ -482,38 +482,41 @@ const pensionNow=potVal['Pension'],isaNow=potVal['Funds ISA']+potVal['Shares ISA
 /* default spending: take-home pay from a £100,000 salary (income tax at current rules + employee National Insurance 8%/2%) */
 const NIR=Object.assign({main:8,upper:2},RULES.ni||{}),SAL_EQ=100000,NI=x=>NIR.main/100*Math.max(0,Math.min(x,RULES.income_tax.basic_to)-RULES.income_tax.pa)+NIR.upper/100*Math.max(0,x-RULES.income_tax.basic_to);
 const DBN=(DB&&DB.label)||'DB pension';
-const FC_DEF={v:4,age:40,to:100,stop:67,g_pen:5,g_isa:5,g_cry:7,g_cash:0.5,c_pen:0,c_isa:0,c_cry:0,c_cash:0,draw_age:67,draw:Math.round(SAL_EQ-itax(SAL_EQ)-NI(SAL_EQ)),draw_mode:'amount',draw_pct:4,draw_cpct:4,lumps:[],tfc_mode:'ufpls',tfc:'no',tfc_age:57,tfc_pct:25,sp_age:68,sp:Math.round(RULES.state_pension_week*365.25/7*100)/100,cash:'yes',db_age:65,infl:3,tax:'yes',...(D.fc_def||{})};
+/* take-home from a salary in today's money (income tax + employee NI at today's rules), and the salary that gives a take-home */
+const salNet=x=>Math.max(0,x-itax(x)-NI(x)),salFor=n=>{let a=n,b=n*3+50000;for(let i=0;i<60;i++){const c=(a+b)/2;if(salNet(c)<n)a=c;else b=c}return Math.round(b/100)*100};
+const FC_DEF={v:4,age:40,to:100,stop:67,g_pen:5,g_isa:5,g_cry:7,g_cash:0.5,c_pen:0,c_isa:0,c_cry:0,c_cash:0,draw_age:67,draw:Math.round(SAL_EQ-itax(SAL_EQ)-NI(SAL_EQ)),draw_mode:'amount',draw_basis:'net',draw_pct:4,draw_cpct:4,lumps:[],tfc_mode:'ufpls',tfc:'no',tfc_age:57,tfc_pct:25,sp_age:68,sp:Math.round(RULES.state_pension_week*365.25/7*100)/100,cash:'yes',db_age:65,infl:3,tax:'yes',...(D.fc_def||{})};
 let FC={...FC_DEF};try{const sv=JSON.parse(localStorage.getItem(FC_KEY)||'{}');if(!sv.v){delete sv.g_cry;delete sv.g_cash}if((sv.v||0)<4&&!sv.draw)delete sv.draw;sv.v=4;Object.assign(FC,sv)}catch(e){}
 /* not shown as settings: always use the defaults */
 for(const k of ['sp_age','sp','db_age','infl','tax'])FC[k]=FC_DEF[k];
 FC.lumps=(Array.isArray(FC.lumps)?FC.lumps:[]).map(o=>({...o}));
 const PEN_ACCESS=(()=>{const born=new Date().getFullYear()-FC.age,ru=[...RULES.pension_access].sort((a,b)=>a.from<b.from?-1:1);
  for(let a=50;a<=75;a++){const d=`${born+a}-12-31`;let need=ru[0].age;for(const r of ru)if(r.from<=d)need=r.age;if(a>=need)return a}return 57})();
-const FC_SEL={cash:[['yes','Yes, except the Emergency Fund'],['no','No']],draw_mode:[['amount','£ a year'],['classic','Classic drawdown'],['pct','% of savings']],tfc:[['no','No'],['yes','Yes, spent']],tfc_mode:[['ufpls','25% of each withdrawal'],['first','Tax-free cash first'],['fillpa','Use personal allowance first']],tax:[['yes','Include'],['no','Leave out']]};
+const FC_SEL={cash:[['yes','Yes, except the Emergency Fund'],['no','No']],draw_mode:[['amount','£ a year'],['classic','Classic drawdown'],['pct','% of savings']],tfc:[['no','No'],['yes','Yes, spent']],tfc_mode:[['ufpls','25% of each withdrawal'],['first','Tax-free cash first'],['fillpa','Use personal allowance first']],tax:[['yes','Include'],['no','Leave out']],draw_basis:[['net','After tax'],['gross','Before tax']]};
 const FC_FIELDS=[['Ages',[['age','Your age now',1],['to','Forecast to age',1],['stop','Stop paying in at age',1],['draw_age','Start drawing at age',1]]],
  ['Growth a year, after inflation (%)',[['g_pen','Pension',0.1],['g_isa','ISAs (funds and shares)',0.1],['g_cry','Crypto',0.1],['g_cash','Cash',0.1]]],
  ['Cash savings',[['cash','Include cash in the forecast']]],
  ['Paying in each month (£)',[['c_pen','Pension (yours + employer)',1],['c_isa','ISAs',1],['c_cry','Crypto',1]]],
- ['Spending your savings',[['draw_mode','Spend'],['draw','Amount a year (£, today’s money)',100],['draw_cpct','Share of savings when you start (%), then the same amount each year',0.1],['draw_pct','Share of savings each year (%)',0.1]]],
+ ['Spending your savings',[['draw_mode','Spend'],['draw_basis','Amount is'],['draw','Amount a year (£, today’s money)',100],['draw_cpct','Share of savings when you start (%), then the same amount each year',0.1],['draw_pct','Share of savings each year (%)',0.1]]],
  ['Tax-free cash from your pension',[['tfc','Take a lump sum'],['tfc_age',`Taken in the first year at or after age (${PEN_ACCESS} at the earliest)`,1],['tfc_pct','Share of pension (max 25%)',1],['tfc_mode','How the tax-free 25% is taken']]]];
 const fcSave=()=>{try{const o={v:FC.v};for(const k in FC)if(k==='lumps'){if(FC.lumps.length)o.lumps=FC.lumps}else if(FC[k]!==FC_DEF[k])o[k]=FC[k];localStorage.setItem(FC_KEY,JSON.stringify(o))}catch(e){}};
 function fcInputs(){const box=document.getElementById('fcin');box.innerHTML='';const wrap=el('div',{class:'fgrid'});
  FC_FIELDS.forEach(([h,fs])=>{const g=el('div',{class:'fin'});wrap.appendChild(g);g.appendChild(el('h3',{},h));fs.forEach(([k,l,st])=>{
-  if((k==='draw'&&FC.draw_mode!=='amount')||(k==='draw_pct'&&FC.draw_mode!=='pct')||(k==='draw_cpct'&&FC.draw_mode!=='classic'))return;
+  if(((k==='draw'||k==='draw_basis')&&FC.draw_mode!=='amount')||(k==='draw_pct'&&FC.draw_mode!=='pct')||(k==='draw_cpct'&&FC.draw_mode!=='classic'))return;
   if((k==='tfc_age'||k==='tfc_pct')&&FC.tfc!=='yes')return;
   if(k==='g_cash'&&FC.cash!=='yes')return;
   if(k==='tfc_mode'&&FC.tfc==='yes')return;
   if((k==='db_age'||k==='infl')&&!DB)return;
-  g.appendChild(el('label',{for:'fc_'+k},l));
+  const lab=el('label',{for:'fc_'+k},l);g.appendChild(lab);
+  const drawLab=()=>{if(k==='draw')lab.textContent=FC.draw_basis==='gross'?`Salary a year (£, today’s money) - ${gbp(salNet(FC.draw))} after tax`:l};drawLab();
   if(FC_SEL[k]){const sel=el('select',{id:'fc_'+k},FC_SEL[k].map(([v,t])=>`<option value="${v}">${t}</option>`).join(''));sel.value=FC[k];sel.style.cssText='font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);width:100%';
-   sel.onchange=()=>{FC[k]=sel.value;fcSave();fcInputs();drawFC()};g.appendChild(sel);
+   sel.onchange=()=>{if(k==='draw_basis'&&sel.value!==FC.draw_basis)FC.draw=sel.value==='gross'?salFor(FC.draw):Math.round(salNet(FC.draw));FC[k]=sel.value;fcSave();fcInputs();drawFC()};g.appendChild(sel);
    if(k==='draw_mode'){const help={amount:'The same amount every year, in today\u2019s money.',classic:'A share of your savings when you start, then that same amount every year.',pct:'A share of whatever is left each year, so your spending rises and falls with your savings.'};
     g.appendChild(el('p',{class:'note',style:'grid-column:1/-1;margin:0'},help[FC.draw_mode]))}
    if(k==='tfc_mode'){const help={ufpls:'Every pension withdrawal is a quarter tax-free and three-quarters taxed.',first:'Pension withdrawals are fully tax-free until your 25% is used up, then fully taxed. Your pension is moved into drawdown in stages, taking only the tax-free part.',fillpa:'Each year from '+PEN_ACCESS+', enough pension is taken to use your tax-free personal allowance first; then cash and ISAs; then more pension (a quarter tax-free).'};
     g.appendChild(el('p',{class:'note',style:'grid-column:1/-1;margin:0'},help[FC.tfc_mode]+' Your provider must allow this.'))}
    return}
   const i=el('input',{id:'fc_'+k,type:'number',step:st,inputmode:'decimal',value:FC[k]});
-  i.oninput=()=>{const v=parseFloat(i.value);if(isFinite(v)){FC[k]=v;fcSave();drawFC()}};g.appendChild(i)})});
+  i.oninput=()=>{const v=parseFloat(i.value);if(isFinite(v)){FC[k]=v;drawLab();fcSave();drawFC()}};g.appendChild(i)})});
  /* one-off lump sums paid into a pot at a chosen age */
  const L=el('div',{class:'lumps'});L.appendChild(el('h3',{},'Lump sums paid in'));
  L.appendChild(el('p',{class:'note'},'Added at the start of that year, in today’s money. Pension amounts are used as typed, so include any tax relief or employer top-up.'));
@@ -573,7 +576,7 @@ function fcRun(shift,noDraw){
   if(!noDraw&&FC.tfc==='yes'&&!tfcTaken&&tyAge>=tfcAge){const amt=Math.min(p0(pots.pen)*Math.min(25,Math.max(0,FC.tfc_pct))/100,p0(LSA-tfUsed));if(amt>0.5){tfUsed+=amt;pots.pen-=amt;flow.tfc=amt;tfcTaken=true}}
   const total=p0(pots.pen)+p0(pots.isa)+cryV()+p0(pots.cash);
   if(!noDraw&&tyAge>=FC.draw_age&&classicAmt===null)classicAmt=FC.draw_cpct/100*total;
-  const drawY=(noDraw||tyAge<FC.draw_age?0:(FC.draw_mode==='pct'?FC.draw_pct/100*total:FC.draw_mode==='classic'?classicAmt:FC.draw))*frac;
+  const drawY=(noDraw||tyAge<FC.draw_age?0:(FC.draw_mode==='pct'?FC.draw_pct/100*total:FC.draw_mode==='classic'?classicAmt:(FC.draw_basis==='gross'?salNet(FC.draw):FC.draw)))*frac;
   const sp=tyAge>=FC.sp_age?FC.sp*frac:0,db=DB&&tyAge>=dbStart?dbNow*Math.pow(dbReal,tyAge-dbStart)*frac:0,inc=sp+db;
   const tfLeft=tfcTaken?0:p0(LSA-tfUsed),txb=G=>G-Math.min(0.25*G,tfLeft);
   const w={cash:0,isa:0,pen:0,cry:0};let need=drawY>0?drawY-(inc-T(inc)):0;
