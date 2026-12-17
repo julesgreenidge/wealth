@@ -215,6 +215,9 @@ const Y=D.ynab,H=D.hold.holdings;
 const COVERED=new Set(D.covered||[]);COVERED.test=n=>COVERED.has(n);
 const EXTRA=(Y.accounts||[]).filter(a=>['Pensions','Stocks & shares ISAs'].includes(a.type)&&!COVERED.test(a.name)&&Math.abs(a.balance)>0.5);
 EXTRA.forEach(a=>H.push({pot:a.type==='Pensions'?'Pension':'Funds ISA',name:a.name,kind:'Fund (value from YNAB)',units:null,value:a.balance,ynab_date:a.updated,fund:/Aviva/i.test(a.name)?'Aviva Pensions US Equity S6':null}));
+/* money paid in (per YNAB) after your last holdings update counts as cash until the next update */
+{const T=Y.acct_tx||{},AO=D.as_of||{};for(const a in AO){const v=(T[a]||[]).filter(([d])=>d>AO[a]).reduce((s,[,x])=>s+x,0),h0=H.find(h=>h.account===a);
+ if(h0&&Math.abs(v)>0.005)H.push({pot:h0.pot,account:a,name:'Paid in since last update',kind:'Cash',units:null,pkey:null,cost:v,value:v,newpay:1})}}
 const gbp=(v,dp=0)=>(v<0?'-':'')+'£'+Math.abs(v).toLocaleString('en-GB',{minimumFractionDigits:dp,maximumFractionDigits:dp});
 const sgn=v=>(v>=0?'+':'-')+'£'+Math.abs(Math.round(v)).toLocaleString('en-GB');
 const pct=(v,dp=1)=>(v*100).toFixed(dp)+'%';

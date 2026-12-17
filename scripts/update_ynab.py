@@ -159,6 +159,16 @@ def isa_data(df, today, sched=()):
     rows.sort()
     return dict(rows=rows, flex=sorted({r[1] for r in rows if 'Trading212' in r[1]}), first=str(df.date.min().date()))
 
+def acct_tx(df, today):
+    """Money paid into or out of investment accounts in the last 400 days (not growth or balance adjustments).
+    The page adds anything dated after your last holdings update, so new contributions count straight away."""
+    skip = r'Investment Gains|Starting Balance|Reconciliation Balance'
+    x = df[df.Account.map(lambda a: atype(a) in ('Pensions', 'Stocks & shares ISAs', 'Crypto')) & (df.date <= today)
+           & (df.date > today - pd.Timedelta(days=400)) & ~df.Payee.fillna('').str.contains(skip)]
+    out = {}
+    for r in x.itertuples(): out.setdefault(r.Account, []).append([str(r.date.date()), round(float(r.net), 2)])
+    return out
+
 def seal(obj, lock_path, out):
     from cryptography.hazmat.primitives.serialization import load_der_public_key
     from cryptography.hazmat.primitives.asymmetric import padding
@@ -173,7 +183,7 @@ def seal(obj, lock_path, out):
 
 if __name__ == '__main__':
     if len(sys.argv) > 2 and sys.argv[1] == '--csv':   # local check: python update_ynab.py --csv register.csv 2026-11-08 out.json
-        df = from_csv(sys.argv[2]); c = pd.Timestamp(sys.argv[3]); out = build(df, c); out['isa'] = isa_data(df, c); json.dump(out, open(sys.argv[4], 'w')); sys.exit()
+        df = from_csv(sys.argv[2]); c = pd.Timestamp(sys.argv[3]); out = build(df, c); out['isa'] = isa_data(df, c); out['acct_tx'] = acct_tx(df, c); json.dump(out, open(sys.argv[4], 'w')); sys.exit()
     token = os.environ.get('YNAB_TOKEN', '').strip()
     if not token:
         print('No YNAB_TOKEN secret set yet: nothing to do.'); sys.exit(0)
@@ -181,6 +191,7 @@ if __name__ == '__main__':
     df = from_api(token)
     data = build(df, today); data['emergency'] = df.attrs.get('emergency')
     data['isa'] = isa_data(df, today, df.attrs.get('sched', []))
+    data['acct_tx'] = acct_tx(df, today)
     # ISA allowance used this tax year (old summary figure; the page now works it out from data['isa']): money in minus money out (Trading 212 ISAs are flexible,
     # so withdrawals give allowance back; the others have no withdrawals). Moves between ISAs, interest, gains and future scheduled items are ignored.
     ty = pd.Timestamp(today.year if (today.month, today.day) >= (4, 6) else today.year - 1, 4, 6)
