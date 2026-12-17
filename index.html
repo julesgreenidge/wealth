@@ -300,7 +300,13 @@ bars(document.getElementById('where'),whereItems,nwNow);
 
 /* accounts */
 {const gs=(Y.accounts||[]).filter(a=>a.guess);if(gs.length){const n=document.getElementById('guessnote');n.textContent=`Counted as current accounts because their names don't say what they are: ${gs.map(a=>a.name).join(', ')}. If any of these is a savings, ISA, pension or investment account, tell Claude so it's counted in the right place.`;n.hidden=false}}
-const AT=document.getElementById('accts');AT.innerHTML='<tr><th>Account</th><th class="hm">Type</th><th class="n">Balance</th><th class="n">Days since update</th></tr>'+Y.accounts.map(a=>`<tr><td class="an" title="${a.name}">${a.name}</td><td class="hm">${TL(a.type)}</td><td class="n ${a.balance<0?'neg':''}">${gbp(a.balance)}</td>${(()=>{const ex=(D.as_of||{})[a.name],d=ex||String(Y.cutoff).slice(0,10),n=Math.max(0,Math.round((Date.now()-new Date(d+'T12:00:00'))/864e5));return `<td class="n" title="${ex?'Holdings last updated from your export on ':'Last YNAB refresh on '}${fdate(d)}">${n}</td>`})()}</tr>`).join('');
+/* investment accounts show the live value of their holdings, not YNAB's balance */
+const ACCS=(()=>{const hv={};H.forEach(h=>{if(h.account)hv[h.account]=(hv[h.account]||0)+(h.value||0)});
+ const out=Y.accounts.map(a=>a.name in hv?{...a,balance:hv[a.name],live:1}:a);
+ const ty={};H.forEach(h=>{if(h.account)ty[h.account]=h.pot==='Pension'?'Pensions':h.pot==='Crypto'?'Crypto':'Stocks & shares ISAs'});
+ for(const n in hv)if(!out.some(a=>a.name===n)&&Math.abs(hv[n])>0.5)out.push({name:n,type:ty[n],balance:hv[n],live:1});
+ return out.sort((a,b)=>b.balance-a.balance)})();
+const AT=document.getElementById('accts');AT.innerHTML='<tr><th>Account</th><th class="hm">Type</th><th class="n">Balance</th><th class="n">Days since update</th></tr>'+ACCS.map(a=>`<tr><td class="an" title="${a.name}">${a.name}</td><td class="hm">${TL(a.type)}</td><td class="n ${a.balance<0?'neg':''}"${a.live?' title="Live value of your holdings"':''}>${gbp(a.balance)}</td>${(()=>{const ex=(D.as_of||{})[a.name],d=ex||String(Y.cutoff).slice(0,10),n=Math.max(0,Math.round((Date.now()-new Date(d+'T12:00:00'))/864e5));return `<td class="n" title="${ex?'Holdings last updated from your export on ':'Last YNAB refresh on '}${fdate(d)}">${n}</td>`})()}</tr>`).join('');
 
 /* investing */
 const PC={'Pension':'--c1','Funds ISA':'--c2','Shares ISA':'--c3','Crypto':'--c4'};
