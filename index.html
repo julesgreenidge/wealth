@@ -733,7 +733,7 @@ function pnotes(t,arr){const sec=document.getElementById(t);let d=sec.querySelec
  arr=arr.filter(Boolean);d.hidden=!arr.length;d.innerHTML='<ol>'+arr.map(x=>'<li>'+x+'</li>').join('')+'</ol>'}
 function drawNotes(){
  pnotes('overview',['Month-end balances from YNAB; today’s figure uses live prices for investments. Junior ISAs left out.','YNAB updates daily.','Days since update: for ii, Trading 212 Stocks ISA, Aviva and crypto, days since your last export; for other accounts, days since YNAB was last refreshed.']);
- pnotes('investing',['“Paid” is the average cost of the units you hold.','Prices update every weekday evening. Hover over a price to see its date.','Pension allowance: salary sacrifice and employer payments aren’t counted.','Aviva units are estimated until your first statement.']);
+ pnotes('investing',['“Paid” is the average cost of the units you hold.','Prices update every weekday evening. Hover over a price to see its date.','Pension allowance: salary sacrifice and employer payments aren’t counted.']);
  pnotes('hist',['Click a holding to see its price chart. The 1 day chart shows the latest trading day (crypto: the last 24 hours); funds are priced once a day. When there’s no new price, the chart carries the last one forward.','Average yearly price change. Full bar = 50% a year.','Price only: shares exclude dividends; funds include reinvested income.']);
  pnotes('mix',['Funds only publish their top 10 holdings, so company figures are minimums.','Fund charges are yearly; platform fees aren’t included. Aviva’s is your plan’s own charge.','Fund make-up updates monthly from factsheets.']);
  pnotes('spending',['Spending excludes transfers to savings and investments.','Click a group to see its categories.']);
