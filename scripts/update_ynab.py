@@ -8,6 +8,7 @@ def atype(a):
     if re.search(r'Pension|SIPP|Legal & General', a): return 'Pensions'
     if re.search(r'S&S ISA', a): return 'Stocks & shares ISAs'
     if re.search(r'Cash ISA', a): return 'Cash ISAs'
+    if re.search(r'Coinbase Savings', a): return 'Cash savings'   # counted as cash, not crypto
     if re.search(r'Crypto|Coinbase|Electrum|Ledger|Solflare', a): return 'Crypto'
     if re.search(r'GIA|Freetrade', a): return 'Shares (GIA)'
     if re.search(r'Personal Lending|Money lent', a): return 'Money lent'   # money lent to someone, not P2P
@@ -169,6 +170,26 @@ def acct_tx(df, today):
     for r in x.itertuples(): out.setdefault(r.Account, []).append([str(r.date.date()), round(float(r.net), 2)])
     return out
 
+def is_interest(acct, payee):
+    """Interest is a non-transfer payment from the account's own provider: the payee's first word, or its initials, match the account's first word."""
+    w = lambda x: re.findall(r"[A-Za-z0-9&]+", x or '')
+    a, p = w(acct), w(payee)
+    if not a or not p: return False
+    a0 = a[0].lower()
+    return p[0].lower() == a0 or ''.join(x[0] for x in p if x.lower() not in ('of', 'and', 'the')).lower() == a0
+def cash_data(df, today):
+    """Every cash savings account (including Cash ISAs and closed accounts) with its transactions, interest marked, for the Cash tab."""
+    out = []
+    for a in sorted(df.Account.unique()):
+        if atype(a) not in ('Cash savings', 'Cash ISAs'): continue
+        x = df[(df.Account == a) & (df.date <= today)].sort_values('date')
+        tx = [[str(r.date.date()), round(float(r.net), 2), int(not str(r.Payee).startswith('Transfer') and is_interest(a, r.Payee))]
+              for r in x.itertuples() if abs(r.net) > 0.001]
+        if not tx: continue
+        bal = round(sum(t[1] for t in tx), 2)
+        out.append(dict(name=a, closed=int(abs(bal) < 0.5), tx=tx))
+    return out
+
 def seal(obj, lock_path, out):
     from cryptography.hazmat.primitives.serialization import load_der_public_key
     from cryptography.hazmat.primitives.asymmetric import padding
@@ -183,7 +204,7 @@ def seal(obj, lock_path, out):
 
 if __name__ == '__main__':
     if len(sys.argv) > 2 and sys.argv[1] == '--csv':   # local check: python update_ynab.py --csv register.csv 2026-11-08 out.json
-        df = from_csv(sys.argv[2]); c = pd.Timestamp(sys.argv[3]); out = build(df, c); out['isa'] = isa_data(df, c); out['acct_tx'] = acct_tx(df, c); json.dump(out, open(sys.argv[4], 'w')); sys.exit()
+        df = from_csv(sys.argv[2]); c = pd.Timestamp(sys.argv[3]); out = build(df, c); out['isa'] = isa_data(df, c); out['acct_tx'] = acct_tx(df, c); out['cash'] = cash_data(df, c); json.dump(out, open(sys.argv[4], 'w')); sys.exit()
     token = os.environ.get('YNAB_TOKEN', '').strip()
     if not token:
         print('No YNAB_TOKEN secret set yet: nothing to do.'); sys.exit(0)
@@ -192,6 +213,7 @@ if __name__ == '__main__':
     data = build(df, today); data['emergency'] = df.attrs.get('emergency')
     data['isa'] = isa_data(df, today, df.attrs.get('sched', []))
     data['acct_tx'] = acct_tx(df, today)
+    data['cash'] = cash_data(df, today)
     # ISA allowance used this tax year (old summary figure; the page now works it out from data['isa']): money in minus money out (Trading 212 ISAs are flexible,
     # so withdrawals give allowance back; the others have no withdrawals). Moves between ISAs, interest, gains and future scheduled items are ignored.
     ty = pd.Timestamp(today.year if (today.month, today.day) >= (4, 6) else today.year - 1, 4, 6)

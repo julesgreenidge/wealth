@@ -21,7 +21,7 @@ button{font:inherit;color:inherit}
 .lock{background:none;border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer;color:var(--muted);font-size:13px}
 nav{display:flex;gap:4px;margin:20px 0 16px;border-bottom:1px solid var(--line)}
 nav button{background:none;border:0;padding:10px 14px;cursor:pointer;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px;font-weight:500}
-nav button.on{color:var(--fg);border-color:var(--fg)}:root{--g1:#5b7fbf;--g2:#3f9a7a;--g3:#c0892e;--g4:#8a6bbf;--g5:#c4665a}nav button.g1{--g:var(--g1)}nav button.g2{--g:var(--g2)}nav button.g3{--g:var(--g3)}nav button.g4{--g:var(--g4)}nav button.g5{--g:var(--g5)}nav button{border-bottom:3px solid color-mix(in srgb,var(--g,transparent) 70%,transparent)}nav button:hover{border-bottom-color:var(--g)}nav button.on{border-bottom-color:var(--g,var(--fg));background:color-mix(in srgb,var(--g) 12%,transparent);border-radius:6px 6px 0 0}nav button.gs{margin-left:12px}#overview .card{border-top:3px solid color-mix(in srgb,var(--g1) 40%,var(--line))}#fc .card{border-top:3px solid color-mix(in srgb,var(--g5) 40%,var(--line))}#investing .card,#hist .card,#mix .card,#isa .card{border-top:3px solid color-mix(in srgb,var(--g2) 40%,var(--line))}#spending .card,#joint .card{border-top:3px solid color-mix(in srgb,var(--g3) 40%,var(--line))}#tax .card{border-top:3px solid color-mix(in srgb,var(--g4) 40%,var(--line))}
+nav button.on{color:var(--fg);border-color:var(--fg)}:root{--g1:#5b7fbf;--g2:#3f9a7a;--g3:#c0892e;--g4:#8a6bbf;--g5:#c4665a}nav button.g1{--g:var(--g1)}nav button.g2{--g:var(--g2)}nav button.g3{--g:var(--g3)}nav button.g4{--g:var(--g4)}nav button.g5{--g:var(--g5)}nav button{border-bottom:3px solid color-mix(in srgb,var(--g,transparent) 70%,transparent)}nav button:hover{border-bottom-color:var(--g)}nav button.on{border-bottom-color:var(--g,var(--fg));background:color-mix(in srgb,var(--g) 12%,transparent);border-radius:6px 6px 0 0}nav button.gs{margin-left:12px}#overview .card{border-top:3px solid color-mix(in srgb,var(--g1) 40%,var(--line))}#fc .card{border-top:3px solid color-mix(in srgb,var(--g5) 40%,var(--line))}#investing .card,#hist .card,#mix .card,#isa .card,#cash .card{border-top:3px solid color-mix(in srgb,var(--g2) 40%,var(--line))}#spending .card,#joint .card{border-top:3px solid color-mix(in srgb,var(--g3) 40%,var(--line))}#tax .card{border-top:3px solid color-mix(in srgb,var(--g4) 40%,var(--line))}
 .grid{display:grid;gap:12px}
 .kpis{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
 .two{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
@@ -100,7 +100,7 @@ nav{overflow-x:auto;scrollbar-width:none}nav::-webkit-scrollbar{display:none}nav
 #go{width:100%;font-weight:600;padding:10px;border:0;border-radius:8px;background:var(--fg);color:var(--bg);cursor:pointer}
 #go:disabled{opacity:.6;cursor:wait}
 #taxyr{flex-wrap:wrap;flex-shrink:1;max-width:100%}.taxt td:first-child{white-space:normal}.taxt td.s{color:var(--muted);font-size:12.5px;white-space:normal}.taxt tr.t td{font-weight:600;border-top:1px solid var(--line)}.taxt .est{color:var(--muted);font-style:italic}.chk{margin:0;padding-left:18px;font-size:13.5px}.chk li{margin:4px 0}
-#accts td{white-space:nowrap}#accts td.an{max-width:0;width:100%;overflow:hidden;text-overflow:ellipsis}section p.note:not(.keep){display:none}#foot{display:none}.pnotes{margin:18px 2px 6px;padding:10px 0 0;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}.pnotes ol{margin:0;padding-left:18px}.pnotes li{margin:3px 0}#histtab tr.hr{cursor:pointer}#histtab tr.hr:hover td{background:color-mix(in srgb,var(--g2) 8%,transparent)}#histtab tr.hr.open td{background:color-mix(in srgb,var(--g2) 12%,transparent)}#histtab tr.hd>td{padding:10px 8px 14px;white-space:normal}.sc-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}.sc-ch{font-size:14px}.sc{max-width:calc(100vw - 48px)}.sc .seg{display:flex;flex-wrap:wrap;max-width:100%}.sc svg{width:100%;height:auto;display:block}.ytab .sep{border-left:1px dotted color-mix(in srgb,var(--muted) 55%,transparent)}#fckpis{grid-template-columns:repeat(4,1fr)}@media (max-width:700px){#fckpis{grid-template-columns:repeat(2,1fr)}}#fckpis .d:empty{display:none}#fckpis .l{min-height:3.1em}#isayr{flex-wrap:wrap;flex-shrink:1;max-width:100%}#isakpis{grid-template-columns:repeat(4,1fr)}@media (max-width:700px){#isakpis{grid-template-columns:repeat(2,1fr)}}#isakpis .d:empty{display:none}.isabar{position:relative;display:flex;height:14px;border-radius:7px;overflow:hidden;background:var(--line);margin:10px 0 14px}.isabar i{display:block;height:100%}#isalim{position:absolute;top:-5px;height:24px;width:2px;margin-left:-1px;background:var(--neg)}#isalim::after{content:"£20,000";position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-size:11px;font-weight:600;color:var(--neg);white-space:nowrap;margin-bottom:1px}.isaleg{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto auto auto;gap:6px 18px;font-size:13.5px;align-items:center;font-variant-numeric:tabular-nums}.isaleg .h{color:var(--muted);font-size:12px}.isaleg .k{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}@media (max-width:600px){.isaleg{grid-template-columns:repeat(3,auto);row-gap:2px}.isaleg .x,.isaleg .h:first-child{display:none}.isaleg .k{grid-column:1/-1;margin-top:8px}}.isaleg .k::before{content:"";display:inline-block;width:4px;height:14px;border-radius:2px;background:var(--k);margin-right:8px;vertical-align:-2px}#isaall tr.yr{cursor:pointer}#isaall tr.yr:hover td{background:color-mix(in srgb,var(--g2) 8%,transparent)}#isaall tr.yr.on td{background:color-mix(in srgb,var(--g2) 14%,transparent);font-weight:600}#isatx td.m,#isatx tr.ipl td{color:var(--muted)}#isatx tr.ipl td.neg{color:var(--neg)}#err{color:var(--neg);font-size:13px;min-height:20px;margin-top:10px}
+#accts td{white-space:nowrap}#accts td.an{max-width:0;width:100%;overflow:hidden;text-overflow:ellipsis}section p.note:not(.keep){display:none}#foot{display:none}.pnotes{margin:18px 2px 6px;padding:10px 0 0;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}.pnotes ol{margin:0;padding-left:18px}.pnotes li{margin:3px 0}#histtab tr.hr{cursor:pointer}#histtab tr.hr:hover td{background:color-mix(in srgb,var(--g2) 8%,transparent)}#histtab tr.hr.open td{background:color-mix(in srgb,var(--g2) 12%,transparent)}#histtab tr.hd>td{padding:10px 8px 14px;white-space:normal}.sc-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}.sc-ch{font-size:14px}.sc{max-width:calc(100vw - 48px)}.sc .seg{display:flex;flex-wrap:wrap;max-width:100%}.sc svg{width:100%;height:auto;display:block}.ytab .sep{border-left:1px dotted color-mix(in srgb,var(--muted) 55%,transparent)}#fckpis{grid-template-columns:repeat(4,1fr)}@media (max-width:700px){#fckpis{grid-template-columns:repeat(2,1fr)}}#fckpis .d:empty{display:none}#fckpis .l{min-height:3.1em}#isayr{flex-wrap:wrap;flex-shrink:1;max-width:100%}#isakpis{grid-template-columns:repeat(4,1fr)}@media (max-width:700px){#isakpis{grid-template-columns:repeat(2,1fr)}}#isakpis .d:empty{display:none}.isabar{position:relative;display:flex;height:14px;border-radius:7px;overflow:hidden;background:var(--line);margin:10px 0 14px}.isabar i{display:block;height:100%}#isalim{position:absolute;top:-5px;height:24px;width:2px;margin-left:-1px;background:var(--neg)}#isalim::after{content:"£20,000";position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-size:11px;font-weight:600;color:var(--neg);white-space:nowrap;margin-bottom:1px}.isaleg{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto auto auto;gap:6px 18px;font-size:13.5px;align-items:center;font-variant-numeric:tabular-nums}.isaleg .h{color:var(--muted);font-size:12px}.isaleg .k{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}@media (max-width:600px){.isaleg{grid-template-columns:repeat(3,auto);row-gap:2px}.isaleg .x,.isaleg .h:first-child{display:none}.isaleg .k{grid-column:1/-1;margin-top:8px}}.isaleg .k::before{content:"";display:inline-block;width:4px;height:14px;border-radius:2px;background:var(--k);margin-right:8px;vertical-align:-2px}#isaall tr.yr{cursor:pointer}#isaall tr.yr:hover td{background:color-mix(in srgb,var(--g2) 8%,transparent)}#isaall tr.yr.on td{background:color-mix(in srgb,var(--g2) 14%,transparent);font-weight:600}#isatx td.m,#isatx tr.ipl td{color:var(--muted)}#isatx tr.ipl td.neg{color:var(--neg)}#cashkpis{grid-template-columns:repeat(4,1fr)}@media (max-width:700px){#cashkpis{grid-template-columns:repeat(2,1fr)}}#cashkpis .d:empty{display:none}#cashshow{width:auto;font:inherit;font-size:13px;padding:5px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg)}#cashacc td.c,#cashret td.c{color:var(--muted)}#cashacc tr.t td,#cashret tr.t td{font-weight:600;border-top:1px solid var(--line)}#err{color:var(--neg);font-size:13px;min-height:20px;margin-top:10px}
 .vh{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);border:0;opacity:0}
 [hidden]{display:none!important}
 footer{color:var(--muted);font-size:12px;margin-top:24px;line-height:1.6}
@@ -122,7 +122,7 @@ footer{color:var(--muted);font-size:12px;margin-top:24px;line-height:1.6}
 </div>
 <div class="wrap" id="app" hidden>
 <header><div><h1>Wealth</h1><div class="sub" id="asof"></div><div class="stale" id="stale" hidden></div></div><button class="lock" id="lock" type="button">Lock</button></header>
-<nav><button class="on g1" data-t="overview">Net worth</button><button class="g2 gs" data-t="investing">Investments</button><button class="g2" data-t="hist">Performance</button><button class="g2" data-t="mix">Breakdown</button><button class="g2" data-t="isa">ISAs</button><button class="g5 gs" data-t="fc">Forecast</button><button class="g3 gs" data-t="spending">Spending</button><button class="g3" data-t="joint">Joint Spending</button><button class="g4 gs" data-t="tax">Tax</button></nav>
+<nav><button class="on g1" data-t="overview">Net worth</button><button class="g2 gs" data-t="investing">Investments</button><button class="g2" data-t="hist">Performance</button><button class="g2" data-t="mix">Breakdown</button><button class="g2" data-t="isa">ISAs</button><button class="g2" data-t="cash">Cash</button><button class="g5 gs" data-t="fc">Forecast</button><button class="g3 gs" data-t="spending">Spending</button><button class="g3" data-t="joint">Joint Spending</button><button class="g4 gs" data-t="tax">Tax</button></nav>
 
 <section id="overview" class="on">
  <div class="grid kpis" id="kpis"></div>
@@ -162,6 +162,14 @@ footer{color:var(--muted);font-size:12px;margin-top:24px;line-height:1.6}
  <div class="card"><h2>Through the year</h2><div id="isachart"></div><div class="legend"><span style="--k:var(--g2)">Allowance used</span><span style="--k:color-mix(in srgb,var(--g2) 45%,transparent)">Planned</span><span style="--k:var(--neg)">£20,000 limit</span></div></div>
  <div class="card"><h2>Payments in and out</h2><div class="tw"><table id="isatx"></table></div></div>
  <div class="card"><h2>Every tax year</h2><div class="tw"><table id="isaall"></table></div></div>
+</section>
+
+<section id="cash">
+ <div class="card"><div class="head"><div><h2>Cash savings</h2></div><select id="cashshow" aria-label="Accounts to show"><option value="open">Open accounts</option><option value="all">Open and closed accounts</option></select></div></div>
+ <div class="grid kpis" id="cashkpis"></div>
+ <div class="card"><h2>Accounts</h2><div class="tw"><table id="cashacc"></table></div></div>
+ <div class="card"><h2>Interest rate you got, a year</h2><div class="tw"><table id="cashret"></table></div></div>
+ <div class="card"><h2>Balance over time</h2><div id="cashchart"></div><div class="legend" id="cashleg"></div></div>
 </section>
 
 <section id="hist">
@@ -865,7 +873,59 @@ function drawISA(){
  document.querySelectorAll('#isaall tr.yr').forEach(t=>t.onclick=()=>{isaSel=+t.dataset.y;drawISA();document.getElementById('isa').scrollIntoView({behavior:'smooth'})});
  pnotes('isa',[])}
 
-function draw(){drawISA();drawNW();drawCF();drawSpendYears();drawJoint();drawMix();drawHist();drawFC();drawTax();drawNotes()}
+
+/* Cash: savings accounts and Cash ISAs from YNAB, with interest (from each account's own provider) and the rate actually earned */
+let cashShow='open';
+function drawCash(){
+ const C=Y.cash||[],K=document.getElementById('cashkpis');K.innerHTML='';
+ if(!C.length){K.innerHTML='<div class="card">Cash accounts will appear after the next daily YNAB update.</div>';return}
+ const sel=document.getElementById('cashshow');sel.value=cashShow;sel.onchange=()=>{cashShow=sel.value;drawCash()};
+ const DAY=864e5,today=new Date(new Date().toISOString().slice(0,10)+'T00:00:00Z'),tS=+today;
+ const t=d=>Date.parse(d+'T00:00:00Z'),ago=m=>{const x=new Date(today);x.setUTCMonth(x.getUTCMonth()-m);return +x};
+ /* per account: balance at a time, interest and £-years held in a window */
+ const A=C.map((a,i)=>{const tx=a.tx.map(([d,v,k])=>[t(d),v,k]);
+  const bal=tx.reduce((s,x)=>s+x[1],0);
+  const win=(from,to)=>{/* interest paid in (from,to], measured against the balance held since the previous interest payment (or opening) */
+   let f2=from,li=null;for(const[d,,k]of tx){if(d>from)break;if(k)li=d}if(tx.some(([d,,k])=>k&&d>from&&d<=to))f2=Math.min(from,li!=null?li:tx[0][0]);
+   let b=0,last=f2,py=0,int=0;for(const[d,v,k]of tx){if(d>to)break;if(d<=f2){b+=v;continue}py+=b*(d-last);last=d;b+=v;if(k&&d>from)int+=v}py+=b*(to-last);return {int,py:py/DAY/365}};
+  return {...a,i,tx,bal,win,first:a.tx[0][0],last:a.tx[a.tx.length-1][0]}});
+ const COLS=['--c1','--c2','--c3','--c4','--c5','--c6','--c7','--c8','--c9'];const col=a=>`var(${COLS[a.i%COLS.length]})`;
+ const shown=A.filter(a=>cashShow==='all'||!a.closed).sort((a,b)=>b.bal-a.bal||(b.last>a.last?1:-1));
+ const rate=w=>w.py>1?w.int/w.py*100:null,pc=v=>v==null?'-':v.toFixed(2)+'%';
+ const tot=(from,to)=>A.reduce((s,a)=>{const w=a.win(from,to);return {int:s.int+w.int,py:s.py+w.py}},{int:0,py:0});
+ const y1=tot(ago(12),tS),allI=A.reduce((s,a)=>s+a.tx.filter(x=>x[2]).reduce((q,x)=>q+x[1],0),0);
+ kpi(K,'Cash savings',gbp(A.reduce((s,a)=>s+a.bal,0)));kpi(K,'Interest, last 12 months',gbp(y1.int));kpi(K,'Rate, last 12 months',pc(rate(y1)));kpi(K,'Interest since '+fdate(A.reduce((m,a)=>a.first<m?a.first:m,'9999')).slice(-4),gbp(allI));
+ /* accounts */
+ document.getElementById('cashacc').innerHTML='<tr><th>Account</th><th class="n">Balance</th><th class="n">Interest, 12m</th><th class="n">Rate, 12m</th><th class="n hm">Interest, all time</th></tr>'+shown.map(a=>{const w=a.win(ago(12),tS),ia=a.tx.filter(x=>x[2]).reduce((q,x)=>q+x[1],0);
+  return `<tr><td><span style="display:inline-block;width:4px;height:14px;border-radius:2px;background:${col(a)};margin-right:8px;vertical-align:-2px"></span>${a.name}${a.closed?` <span style="color:var(--muted)">(closed ${fdate(a.last)})</span>`:''}</td><td class="n">${a.closed?'-':gbp(a.bal)}</td><td class="n">${w.int>0.005?gbp(w.int,2):'-'}</td><td class="n">${pc(rate(w))}</td><td class="n hm">${ia>0.005?gbp(ia,2):'-'}</td></tr>`}).join('')
+  +`<tr class="t"><td>Total${cashShow==='open'?' (all accounts)':''}</td><td class="n">${gbp(A.reduce((s,a)=>s+a.bal,0))}</td><td class="n">${gbp(y1.int,2)}</td><td class="n">${pc(rate(y1))}</td><td class="n hm">${gbp(allI,2)}</td></tr>`;
+ /* rate over 12-60 months */
+ const P=[12,24,36,48,60];
+ const cell=w=>`<td class="n" title="${gbp(w.int,2)} interest">${pc(rate(w))}</td>`;
+ document.getElementById('cashret').innerHTML='<tr><th>Account</th>'+P.map(m=>`<th class="n">${m} months</th>`).join('')+'</tr>'+shown.map(a=>{const ws=P.map(m=>a.win(ago(m),tS));return ws.some(w=>rate(w)!=null)?`<tr><td>${a.name}</td>${ws.map(cell).join('')}</tr>`:''}).join('')
+  +`<tr class="t"><td>All accounts</td>${P.map(m=>cell(tot(ago(m),tS))).join('')}</tr>`;
+ /* balance over time: month ends, stacked */
+ const start=new Date(A.reduce((m,a)=>a.first<m?a.first:m,'9999')+'T00:00:00Z');start.setUTCDate(1);
+ const months=[];for(let d=new Date(start);+d<=tS;d.setUTCMonth(d.getUTCMonth()+1)){const e=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,0));months.push(Math.min(+e,tS))}
+ const series=shown.map(a=>({a,v:months.map(m=>Math.max(0,a.tx.filter(x=>x[0]<=m).reduce((s,x)=>s+x[1],0)))}));
+ const box=document.getElementById('cashchart'),W=Math.max(320,box.clientWidth||700),Hh=W<500?200:250,Pd={l:46,r:8,t:10,b:24};
+ const stack=months.map((_,j)=>series.reduce((s,x)=>s+x.v[j],0)),mx=Math.max(1,...stack)*1.08,st=niceStep(mx);
+ const x=j=>Pd.l+(W-Pd.l-Pd.r)*j/Math.max(1,months.length-1),yy=v=>Pd.t+(Hh-Pd.t-Pd.b)*(1-v/mx);
+ let svg=`<svg viewBox="0 0 ${W} ${Hh}" role="img" aria-label="Cash savings balance over time">`;
+ for(let v=0;v<=mx;v+=st)svg+=`<line x1="${Pd.l}" x2="${W-Pd.r}" y1="${yy(v)}" y2="${yy(v)}" stroke="var(--line)"/><text x="${Pd.l-6}" y="${yy(v)+4}" text-anchor="end">£${Math.round(v/1000)}k</text>`;
+ months.forEach((m,j)=>{const d=new Date(m);if(d.getUTCMonth()===0)svg+=`<text x="${x(j)}" y="${Hh-6}" text-anchor="middle">${d.getUTCFullYear()}</text>`});
+ const base=months.map(()=>0);
+ series.slice().reverse().forEach(sr=>{const top=sr.v.map((v,j)=>base[j]+v);const up=top.map((v,j)=>`${x(j)},${yy(v)}`).join(' '),dn=base.map((v,j)=>`${x(j)},${yy(v)}`).reverse().join(' ');
+  svg+=`<polygon points="${up} ${dn}" fill="${col(sr.a)}" opacity=".85"/>`;top.forEach((v,j)=>base[j]=v)});
+ svg+=`<rect id="cashhit" x="${Pd.l}" y="${Pd.t}" width="${W-Pd.l-Pd.r}" height="${Hh-Pd.t-Pd.b}" fill="transparent"/>`;
+ box.innerHTML=svg+'</svg>';
+ box.querySelector('#cashhit').onmousemove=e=>{const r=e.target.getBoundingClientRect(),j=Math.max(0,Math.min(months.length-1,Math.round((e.clientX-r.left)/r.width*(months.length-1))));
+  showTip(e,`${new Date(months[j]).toLocaleDateString('en-GB',{month:'short',year:'numeric'})}: ${gbp(stack[j])}`+series.filter(s=>s.v[j]>0.5).map(s=>`<br>${s.a.name} ${gbp(s.v[j])}`).join(''))};
+ box.querySelector('#cashhit').onmouseleave=hideTip;
+ document.getElementById('cashleg').innerHTML=series.map(s=>`<span style="--k:${col(s.a)}">${s.a.name}</span>`).join('');
+}
+
+function draw(){drawCash();drawISA();drawNW();drawCF();drawSpendYears();drawJoint();drawMix();drawHist();drawFC();drawTax();drawNotes()}
 draw();let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(draw,150)});
 };
 </script>
