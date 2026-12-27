@@ -886,8 +886,9 @@ function drawCash(){
  const A=C.map((a,i)=>{const tx=a.tx.map(([d,v,k])=>[t(d),v,k]);
   const bal=tx.reduce((s,x)=>s+x[1],0);
   const win=(from,to)=>{/* interest paid in (from,to], measured against the balance held since the previous interest payment (or opening) */
-   let f2=from,li=null;for(const[d,,k]of tx){if(d>from)break;if(k)li=d}if(tx.some(([d,,k])=>k&&d>from&&d<=to))f2=Math.min(from,li!=null?li:tx[0][0]);
-   let b=0,last=f2,py=0,int=0;for(const[d,v,k]of tx){if(d>to)break;if(d<=f2){b+=v;continue}py+=b*(d-last);last=d;b+=v;if(k&&d>from)int+=v}py+=b*(to-last);return {int,py:py/DAY/365}};
+   let f2=from,li=null,lp=null;for(const[d,,k]of tx){if(d>to)break;if(k){if(d<=from)li=d;else lp=d}}
+   let end=to;if(lp!=null){f2=Math.min(from,li!=null?li:tx[0][0]);end=lp}   /* stop at the last payment: interest since then isn't paid yet */
+   let b=0,last=f2,py=0,int=0;for(const[d,v,k]of tx){if(d>end)break;if(d<=f2){b+=v;continue}py+=b*(d-last);last=d;if(k&&d>from)int+=v;b+=v}py+=b*(end-last);return {int,py:py/DAY/365}};
   return {...a,i,tx,bal,win,first:a.tx[0][0],last:a.tx[a.tx.length-1][0]}});
  const COLS=['--c1','--c2','--c3','--c4','--c5','--c6','--c7','--c8','--c9'];const col=a=>`var(${COLS[a.i%COLS.length]})`;
  const shown=A.filter(a=>cashShow==='all'||!a.closed).sort((a,b)=>b.bal-a.bal||(b.last>a.last?1:-1));
