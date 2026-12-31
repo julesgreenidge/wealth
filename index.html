@@ -799,7 +799,9 @@ function drawTax(){
  const nx=n.payments.find(p=>p[0]>=new Date().toISOString().slice(0,10));
  if(nx)kpi(K,'Next payment',nx[2]!=null?gbp(nx[2],2):'To be worked out',`${fdate(nx[0])}: ${nx[1]}`);
  let r='<tr><th>Income</th><th class="n">Amount</th><th>Source</th></tr>'+n.income.map(x=>`<tr><td>${x.n}</td><td class="n${x.act?'':' est'}">${x.memo?'Tax-free':gbp(x.a,2)}</td><td class="s">${x.s}</td></tr>`).join('');
- r+=`<tr><td>Savings interest</td><td class="n${INT.act?'':' est'}">${gbp(INT.a)}</td><td class="s">${INT.s}</td></tr>`;
+ {const jt=yi?Object.entries(yi.by||{}).filter(([k])=>/\(your half\)/.test(k)).reduce((a,[,v])=>a+v,0):0;
+  if(yi&&jt){r+=`<tr><td>Savings interest, your accounts</td><td class="n">${gbp(INT.a-jt)}</td><td class="s">${INT.s}</td></tr><tr><td>Savings interest, joint account (your half)</td><td class="n">${gbp(jt)}</td><td class="s">YNAB Family budget, so far</td></tr>`}
+  else r+=`<tr><td>Savings interest</td><td class="n${INT.act?'':' est'}">${gbp(INT.a)}</td><td class="s">${INT.s}</td></tr>`}
  r+=`<tr><td>Dividends</td><td class="n">${gbp(n.dividends.a,2)}</td><td class="s">${n.dividends.s}</td></tr>`;
  r+=`<tr><td>Crypto staking rewards</td><td class="n est">-</td><td class="s">${n.staking.s}</td></tr>`;
  r+=`<tr class="t"><td>Total (estimate)</td><td class="n">${gbp(nonSav+INT.a+n.dividends.a)}</td><td></td></tr>`;
