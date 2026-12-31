@@ -215,6 +215,52 @@ def cash_data(df, today):
         out.append(dict(name=a, closed=int(abs(bal) < 0.5), tx=tx))
     return out
 
+def ret_group(a):
+    t = atype(a)
+    if t == 'Cash savings': return 'Cash savings'
+    if t == 'Cash ISAs': return 'Cash ISA'
+    if t == 'Shares (GIA)' or (t == 'Stocks & shares ISAs' and 'Trading212' in a): return 'Individual shares'
+    if t in ('Pensions', 'Stocks & shares ISAs'): return 'Funds'
+    if t == 'Crypto': return 'Crypto'
+def group_returns(df, today):
+    """Yearly return by type (cash savings, cash ISA, individual shares, funds, crypto) over 1-10 years, for the Performance tab.
+    Return = interest (cash) or 'Investment Gains and Losses' / reconciliation entries (investments), divided by the money held
+    (pounds x years); each gain is measured against the time since the previous one. Contributions, employer payments and tax relief are money in."""
+    G = {}
+    for a, g in df[df.date <= today].sort_values('date').groupby('Account'):
+        k = ret_group(a)
+        if not k: continue
+        p = g.Payee.fillna('')
+        if k.startswith('Cash'): ret = ~p.str.startswith('Transfer') & p.map(lambda x: is_interest(a, x))
+        else: ret = p.str.contains('Investment Gains|Reconciliation Balance')
+        G.setdefault(k, []).append([(r.date, float(r.net), bool(f)) for r, f in zip(g.itertuples(), ret)])
+    def win(tx, fr, to):
+        li = lp = None
+        for d, v, k in tx:
+            if d > to: break
+            if k:
+                if d <= fr: li = d
+                else: lp = d
+        f2, e = fr, to
+        if lp is not None: f2 = min(fr, li if li is not None else tx[0][0]); e = lp
+        b = py = gain = 0.0; last = f2
+        for d, v, k in tx:
+            if d > e: break
+            if d <= f2: b += v; continue
+            py += b * (d - last).days; last = d
+            if k and d > fr: gain += v
+            b += v
+        py += b * (e - last).days
+        return gain, py / 365
+    out = {}
+    for k, txs in G.items():
+        out[k] = {}
+        for m in (12, 24, 36, 60, 120):
+            fr = today - pd.DateOffset(months=m); gain = py = 0.0
+            for tx in txs: a_, b_ = win(tx, fr, today); gain += a_; py += b_
+            out[k][m] = dict(rate=round(gain / py * 100, 2) if py > 1 else None, gain=round(gain, 2), avg=round(py / (m / 12), 2))
+    return dict(groups=out, first=str(df.date.min().date()), to=str(today.date()))
+
 def seal(obj, lock_path, out):
     from cryptography.hazmat.primitives.serialization import load_der_public_key
     from cryptography.hazmat.primitives.asymmetric import padding
@@ -229,7 +275,7 @@ def seal(obj, lock_path, out):
 
 if __name__ == '__main__':
     if len(sys.argv) > 2 and sys.argv[1] == '--csv':   # local check: python update_ynab.py --csv register.csv 2026-11-08 out.json
-        df = from_csv(sys.argv[2]); c = pd.Timestamp(sys.argv[3]); out = build(df, c); out['isa'] = isa_data(df, c); out['acct_tx'] = acct_tx(df, c); out['cash'] = cash_data(df, c); json.dump(out, open(sys.argv[4], 'w')); sys.exit()
+        df = from_csv(sys.argv[2]); c = pd.Timestamp(sys.argv[3]); out = build(df, c); out['isa'] = isa_data(df, c); out['acct_tx'] = acct_tx(df, c); out['cash'] = cash_data(df, c); out['grp_ret'] = group_returns(df, c); json.dump(out, open(sys.argv[4], 'w')); sys.exit()
     token = os.environ.get('YNAB_TOKEN', '').strip()
     if not token:
         print('No YNAB_TOKEN secret set yet: nothing to do.'); sys.exit(0)
@@ -239,6 +285,7 @@ if __name__ == '__main__':
     data['isa'] = isa_data(df, today, df.attrs.get('sched', []))
     data['acct_tx'] = acct_tx(df, today)
     data['cash'] = cash_data(df, today)
+    data['grp_ret'] = group_returns(df, today)
     # ISA allowance used this tax year (old summary figure; the page now works it out from data['isa']): money in minus money out (Trading 212 ISAs are flexible,
     # so withdrawals give allowance back; the others have no withdrawals). Moves between ISAs, interest, gains and future scheduled items are ignored.
     ty = pd.Timestamp(today.year if (today.month, today.day) >= (4, 6) else today.year - 1, 4, 6)

@@ -176,6 +176,7 @@ footer{color:var(--muted);font-size:12px;margin-top:24px;line-height:1.6}
  <div class="card"><div class="head"><div><h2>How each investment has done</h2><p class="note" id="histnote"></p></div>
   <div class="seg" id="histmode"><button data-m="annual" class="on">Per year</button><button data-m="total">Total change</button></div></div>
   <div class="tw"><table id="histtab"></table></div><p class="note" id="histfoot" style="margin:10px 0 0"></p></div>
+ <div class="card"><h2>Returns by type, a year</h2><div class="tw"><table id="grpret"></table></div></div>
 </section>
 
 <section id="fc">
@@ -928,7 +929,17 @@ function drawCash(){
  document.getElementById('cashleg').innerHTML=series.map(s=>`<span style="--k:${col(s.a)}">${s.a.name}</span>`).join('');
 }
 
-function draw(){drawCash();drawISA();drawNW();drawCF();drawSpendYears();drawJoint();drawMix();drawHist();drawFC();drawTax();drawNotes()}
+/* returns by type of investment, from YNAB (interest or recorded gains on the money held) */
+function drawGrpRet(){
+ const R=Y.grp_ret,T=document.getElementById('grpret');if(!T)return;
+ if(!R){T.innerHTML='<tr><td style="color:var(--muted)">These will appear after the next daily YNAB update.</td></tr>';return}
+ const P=[[12,'1 year'],[24,'2 years'],[36,'3 years'],[60,'5 years'],[120,'10 years']],first=R.first,to=new Date(R.to+'T00:00:00Z');
+ const lab=([m,l])=>{const d=new Date(to);d.setUTCMonth(d.getUTCMonth()-m);return d.toISOString().slice(0,10)<first?'Since '+new Date(first+'T00:00:00Z').toLocaleDateString('en-GB',{month:'short',year:'numeric'}):l};
+ const order=['Cash savings','Cash ISA','Individual shares','Funds','Crypto'].filter(k=>R.groups[k]);
+ T.innerHTML='<tr><th></th>'+P.map(p=>`<th class="n">${lab(p)}</th>`).join('')+'</tr>'+order.map(k=>`<tr><td>${k}</td>${P.map(([m])=>{const x=R.groups[k][m];return x&&x.rate!=null?`<td class="n ${x.rate<0?'neg':''}" title="${gbp(x.gain)} on ${gbp(x.avg)} held on average">${x.rate.toFixed(1)}%</td>`:'<td class="n">-</td>'}).join('')}</tr>`).join('');
+}
+
+function draw(){drawGrpRet();drawCash();drawISA();drawNW();drawCF();drawSpendYears();drawJoint();drawMix();drawHist();drawFC();drawTax();drawNotes()}
 draw();let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(draw,150)});
 };
 </script>
