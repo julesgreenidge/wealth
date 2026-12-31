@@ -95,7 +95,7 @@ def from_api(token):
 
 def family_interest(token, today):
     """Your half of the interest on the joint savings account(s) in the Family budget (accounts with 'sav' in the name), by tax year, for the Tax tab.
-    Interest = an inflow that isn't a transfer and is from the account's provider (e.g. Monzo), has 'interest' in the payee, or is tagged/flagged/memo'd 'taxed interest'."""
+    Interest = an inflow in a savings account that you've flagged (or memo'd) 'Interest'."""
     H = {'Authorization': 'Bearer ' + token}
     get = lambda p: json.load(urllib.request.urlopen(urllib.request.Request('https://api.ynab.com/v1' + p, headers=H), timeout=60))['data']
     fam = [b for b in get('/budgets')['budgets'] if 'family' in b['name'].lower()]
@@ -107,7 +107,7 @@ def family_interest(token, today):
         if t.get('deleted') or t['account_id'] not in accts or t.get('transfer_account_id') or t['amount'] <= 0: continue
         a, payee = accts[t['account_id']], t.get('payee_name') or ''
         tagtxt = ' '.join(str(t.get(k) or '') for k in ('flag_name', 'memo'))
-        if not (is_interest(a, payee) or re.search(r'interest', payee, re.I) or re.search(r'(?<![a-z])taxed interest', tagtxt, re.I)): continue
+        if not re.search(r'(?<![a-z])interest(?![a-z])', tagtxt, re.I) or re.search(r'untaxed', tagtxt, re.I): continue   # only interest you've flagged/tagged 'Interest'
         d = pd.Timestamp(t['date'])
         if d > today: continue
         y = d.year if (d.month, d.day) >= (4, 6) else d.year - 1; k = f'{y}/{str(y + 1)[2:]}'
@@ -115,7 +115,7 @@ def family_interest(token, today):
         r['total'] += half; r['n'] += 1; r['by'][a + ' (your half)'] = r['by'].get(a + ' (your half)', 0) + half
         found = True
     for r in out.values(): r['total'] = round(r['total'], 2); r['by'] = {k: round(v, 2) for k, v in r['by'].items()}
-    print('Family savings accounts:', len(accts), '| interest found:', 'yes' if found else 'no')   # no amounts
+    print('Family savings interest tagged "Interest" found:', 'yes' if found else 'no', '| accounts with it:', len({k for r in out.values() for k in r['by']}))   # no amounts
     return out
 
 def family_spending(token, cutoff):
