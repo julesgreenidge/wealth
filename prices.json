@@ -1,118 +1,118 @@
 {
- "updated": "2026-12-30 02:00 UTC",
+ "updated": "2026-12-31 01:48 UTC",
  "fx": {
   "usd": {
-   "rate": 1.2782,
-   "date": "2026-12-29",
+   "rate": 1.2699,
+   "date": "2026-12-30",
    "src": "ECB (Frankfurter)"
   }
  },
  "items": {
   "GAC": {
-   "price": 293.28,
-   "date": "2026-12-24",
+   "price": 293.0,
+   "date": "2026-12-29",
    "cur": "GBP",
    "src": "FT"
   },
   "USEQ": {
-   "price": 1309.62,
-   "date": "2026-12-24",
+   "price": 1304.68,
+   "date": "2026-12-29",
    "cur": "GBP",
    "src": "FT"
   },
   "LS100": {
-   "price": 498.21,
-   "date": "2026-12-24",
+   "price": 498.34,
+   "date": "2026-12-29",
    "cur": "GBP",
    "src": "FT"
   },
   "MSFT": {
-   "price": 461.84,
-   "date": "2026-12-29",
+   "price": 462.17,
+   "date": "2026-12-30",
    "cur": "USD",
    "src": "FT"
   },
   "AAPL": {
-   "price": 343.4,
-   "date": "2026-12-29",
+   "price": 339.98,
+   "date": "2026-12-30",
    "cur": "USD",
    "src": "FT"
   },
   "AMD": {
-   "price": 476.95,
-   "date": "2026-12-29",
+   "price": 473.05,
+   "date": "2026-12-30",
    "cur": "USD",
    "src": "FT"
   },
   "META": {
-   "price": 722.07,
-   "date": "2026-12-29",
+   "price": 705.19,
+   "date": "2026-12-30",
    "cur": "USD",
    "src": "FT"
   },
   "NVDA": {
-   "price": 140.11,
-   "date": "2026-12-29",
+   "price": 136.67,
+   "date": "2026-12-30",
    "cur": "USD",
    "src": "FT"
   },
   "AMZN": {
-   "price": 273.99,
-   "date": "2026-12-29",
+   "price": 271.84,
+   "date": "2026-12-30",
    "cur": "USD",
    "src": "FT"
   },
   "GOOGL": {
-   "price": 285.55,
-   "date": "2026-12-29",
+   "price": 282.05,
+   "date": "2026-12-30",
    "cur": "USD",
    "src": "FT"
   },
   "DIS": {
-   "price": 135.5,
-   "date": "2026-12-29",
+   "price": 134.86,
+   "date": "2026-12-30",
    "cur": "USD",
    "src": "FT"
   },
   "PEP": {
-   "price": 141.85,
-   "date": "2026-12-29",
+   "price": 138.78,
+   "date": "2026-12-30",
    "cur": "USD",
    "src": "FT"
   },
   "AAF": {
-   "price": 301.0,
-   "date": "2026-12-29",
+   "price": 303.2,
+   "date": "2026-12-30",
    "cur": "GBp",
    "src": "FT"
   },
   "BTC": {
-   "price": 37844.0,
-   "date": "2026-12-30",
+   "price": 39965.0,
+   "date": "2026-12-31",
    "cur": "GBP",
    "src": "CoinGecko"
   },
   "ETH": {
-   "price": 1209.92,
-   "date": "2026-12-30",
+   "price": 1288.1,
+   "date": "2026-12-31",
    "cur": "GBP",
    "src": "CoinGecko"
   },
   "AVUSEQ": {
    "price": 11.27,
-   "date": "2026-12-24",
+   "date": "2026-12-30",
    "cur": "GBP",
    "src": "FT"
   },
   "MU": {
-   "price": 712.35,
-   "date": "2026-12-29",
+   "price": 698.22,
+   "date": "2026-12-30",
    "cur": "USD",
    "src": "FT"
   },
   "AVGO": {
-   "price": 397.98,
-   "date": "2026-12-29",
+   "price": 393.69,
+   "date": "2026-12-30",
    "cur": "USD",
    "src": "FT"
   }
