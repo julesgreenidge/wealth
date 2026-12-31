@@ -93,6 +93,31 @@ def from_api(token):
     df.attrs['emergency'] = round(sum(emerg), 2) if emerg else None   # money available in the Emergency Fund category (ring-fenced in the forecast)
     return df
 
+def family_interest(token, today):
+    """Your half of the interest on the joint savings account(s) in the Family budget (accounts with 'sav' in the name), by tax year, for the Tax tab.
+    Interest = an inflow that isn't a transfer and is from the account's provider (e.g. Monzo), has 'interest' in the payee, or is tagged/flagged/memo'd 'taxed interest'."""
+    H = {'Authorization': 'Bearer ' + token}
+    get = lambda p: json.load(urllib.request.urlopen(urllib.request.Request('https://api.ynab.com/v1' + p, headers=H), timeout=60))['data']
+    fam = [b for b in get('/budgets')['budgets'] if 'family' in b['name'].lower()]
+    if not fam: return {}
+    B = '/budgets/' + fam[0]['id']
+    accts = {a['id']: a['name'] for a in get(B + '/accounts')['accounts'] if not a.get('deleted') and re.search(r'sav', a['name'], re.I)}
+    out, found = {}, False
+    for t in get(B + '/transactions?since_date=2000-01-01')['transactions']:
+        if t.get('deleted') or t['account_id'] not in accts or t.get('transfer_account_id') or t['amount'] <= 0: continue
+        a, payee = accts[t['account_id']], t.get('payee_name') or ''
+        tagtxt = ' '.join(str(t.get(k) or '') for k in ('flag_name', 'memo'))
+        if not (is_interest(a, payee) or re.search(r'interest', payee, re.I) or re.search(r'(?<![a-z])taxed interest', tagtxt, re.I)): continue
+        d = pd.Timestamp(t['date'])
+        if d > today: continue
+        y = d.year if (d.month, d.day) >= (4, 6) else d.year - 1; k = f'{y}/{str(y + 1)[2:]}'
+        r = out.setdefault(k, dict(total=0.0, n=0, by={})); half = t['amount'] / 1000 / 2
+        r['total'] += half; r['n'] += 1; r['by'][a + ' (your half)'] = r['by'].get(a + ' (your half)', 0) + half
+        found = True
+    for r in out.values(): r['total'] = round(r['total'], 2); r['by'] = {k: round(v, 2) for k, v in r['by'].items()}
+    print('Family savings accounts:', len(accts), '| interest found:', 'yes' if found else 'no')   # no amounts
+    return out
+
 def family_spending(token, cutoff):
     """Spending by month from the YNAB budget whose name contains 'family' (the joint account), for the Joint spending tab.
     Categorised outflows (refunds net off), excluding transfers and money assigned (Inflow). No balances."""
@@ -235,6 +260,11 @@ if __name__ == '__main__':
         print(f'"{word}" found this tax year:', 'yes' if (x.date >= ty).any() else 'no', '| tagged via:', ', '.join(where) or 'none')  # no amounts
         return out
     data['interest'] = tagged('taxed interest', 1)
+    try:
+        for k, r in family_interest(token, today).items():   # add your half of the joint savings interest
+            m = data['interest'].setdefault(k, dict(total=0, n=0, by={}))
+            m['total'] = round(m['total'] + r['total'], 2); m['n'] += r['n']; m['by'].update(r['by'])
+    except Exception as e: print('Family savings interest not read:', type(e).__name__)
     data['charity'] = tagged('charity', -1)
     try: data['family'] = family_spending(token, today)
     except Exception as e: print('Family budget not read:', type(e).__name__)
