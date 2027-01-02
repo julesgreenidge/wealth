@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01 01:57 UTC",
+ "updated": "2027-01-02 02:04 UTC",
  "fx": {
   "usd": {
    "rate": 1.2707,
@@ -9,20 +9,20 @@
  },
  "items": {
   "GAC": {
-   "price": 292.32,
-   "date": "2026-12-30",
+   "price": 291.24,
+   "date": "2026-12-31",
    "cur": "GBP",
    "src": "FT"
   },
   "USEQ": {
-   "price": 1297.89,
-   "date": "2026-12-30",
+   "price": 1290.07,
+   "date": "2026-12-31",
    "cur": "GBP",
    "src": "FT"
   },
   "LS100": {
-   "price": 496.83,
-   "date": "2026-12-30",
+   "price": 495.29,
+   "date": "2026-12-31",
    "cur": "GBP",
    "src": "FT"
   },
@@ -87,14 +87,14 @@
    "src": "FT"
   },
   "BTC": {
-   "price": 38802.0,
-   "date": "2027-01-01",
+   "price": 37180.0,
+   "date": "2027-01-02",
    "cur": "GBP",
    "src": "CoinGecko"
   },
   "ETH": {
-   "price": 1252.76,
-   "date": "2027-01-01",
+   "price": 1219.31,
+   "date": "2027-01-02",
    "cur": "GBP",
    "src": "CoinGecko"
   },
